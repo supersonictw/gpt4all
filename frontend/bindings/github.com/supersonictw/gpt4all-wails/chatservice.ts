@@ -17,6 +17,9 @@ import { Call as $Call, CancellablePromise as $CancellablePromise } from "@wails
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore: Unused imports
+import * as inference$0 from "./inference/models.js";
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore: Unused imports
 import * as store$0 from "./store/models.js";
 
 /**
@@ -24,6 +27,14 @@ import * as store$0 from "./store/models.js";
  */
 export function Close(): $CancellablePromise<void> {
     return $Call.ByID(2210351097);
+}
+
+/**
+ * CompleteChat runs a synchronous completion over the given messages
+ * (used by the OpenAI-compatible server). It does not persist anything.
+ */
+export function CompleteChat(messages: inference$0.ChatMessage[] | null, maxTokens: number): $CancellablePromise<string> {
+    return $Call.ByID(2294365462, messages, maxTokens);
 }
 
 /**
@@ -98,4 +109,13 @@ export function SendMessage(chatID: number, content: string, maxTokens: number):
  */
 export function SendMessageWithDocs(chatID: number, content: string, collectionID: number, maxTokens: number): $CancellablePromise<void> {
     return $Call.ByID(4253919171, chatID, content, collectionID, maxTokens);
+}
+
+/**
+ * SendMessageWithTools appends the user message, then runs a tool-calling
+ * loop in the background (built-in tools: get_current_time, word_count).
+ * The final answer streams via "inference-token" like SendMessage.
+ */
+export function SendMessageWithTools(chatID: number, content: string): $CancellablePromise<void> {
+    return $Call.ByID(3122219743, chatID, content);
 }

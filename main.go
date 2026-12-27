@@ -47,6 +47,7 @@ func main() {
 	modelSvc := NewModelService(nil, dataDir)
 	localDocsSvc := NewLocalDocsService(nil, st)
 	chatSvc.docs = localDocsSvc
+	serverSvc := NewServerService(chatSvc)
 
 	app := application.New(application.Options{
 		Name:        "gpt4all-wails",
@@ -55,6 +56,7 @@ func main() {
 			application.NewService(chatSvc),
 			application.NewService(modelSvc),
 			application.NewService(localDocsSvc),
+			application.NewService(serverSvc),
 		},
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),
@@ -70,6 +72,7 @@ func main() {
 	localDocsSvc.events = app.Event
 
 	app.OnShutdown(func() {
+		serverSvc.Stop()
 		chatSvc.Close()
 		localDocsSvc.Close()
 		st.Close()

@@ -113,6 +113,10 @@ static int32_t poc_tokenize(poc_handle * h, const char * text, llama_token * out
 // poc_process_prompt loads the prompt tokens into the batch (positions
 // 0..n-1, logits requested on the last token) and decodes them.
 static int32_t poc_process_prompt(poc_handle * h, const llama_token * tokens, int32_t n, char * errbuf, int32_t errlen) {
+    // Each completion rebuilds the full prompt from position 0, so the KV
+    // cache must be cleared first to avoid position collisions with the
+    // previous completion.
+    llama_memory_clear(llama_get_memory(h->ctx), true);
     llama_batch_ext_clear(h->batch);
     for (int32_t i = 0; i < n; i++) {
         int32_t idx = llama_batch_ext_add_token(h->batch, 0, tokens[i]);

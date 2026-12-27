@@ -4,10 +4,12 @@
 import * as ChatService from "./chatservice.js";
 import * as LocalDocsService from "./localdocsservice.js";
 import * as ModelService from "./modelservice.js";
+import * as ServerService from "./serverservice.js";
 export {
     ChatService,
     LocalDocsService,
-    ModelService
+    ModelService,
+    ServerService
 };
 
 export type {

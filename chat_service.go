@@ -11,6 +11,7 @@ import (
 	"github.com/supersonictw/gpt4all-wails/inference"
 	"github.com/supersonictw/gpt4all-wails/rag"
 	"github.com/supersonictw/gpt4all-wails/store"
+	"github.com/supersonictw/gpt4all-wails/tools"
 )
 
 // eventSink abstracts the Wails event manager so tests can inject a fake.
@@ -129,6 +130,54 @@ func (s *ChatService) SendMessageWithDocs(chatID int64, content string, collecti
 		return errors.New("collectionID must be non-zero")
 	}
 	return s.send(chatID, content, maxTokens, collectionID)
+}
+
+// SendMessageWithTools appends the user message, then runs a tool-calling
+// loop in the background (built-in tools: get_current_time, word_count).
+// The final answer streams via "inference-token" like SendMessage.
+func (s *ChatService) SendMessageWithTools(chatID int64, content string) error {
+	s.mu.Lock()
+	if s.generating {
+		s.mu.Unlock()
+		return errors.New("already generating")
+	}
+	model := s.model
+	if model == nil {
+		s.mu.Unlock()
+		return errors.New("no model loaded")
+	}
+	s.generating = true
+	s.mu.Unlock()
+
+	if content == "" {
+		s.finishGeneration()
+		return errors.New("message must not be empty")
+	}
+	if _, err := s.store.AddMessage(chatID, "user", content); err != nil {
+		s.finishGeneration()
+		return err
+	}
+
+	go func() {
+		answer, err := tools.RunLoop(model, tools.DefaultRegistry(), content, 4, func(piece string) {
+			s.events.Emit("inference-token", piece)
+		})
+		if err != nil {
+			s.events.Emit("inference-error", err.Error())
+			s.finishGeneration()
+			return
+		}
+		if answer != "" {
+			if _, err := s.store.AddMessage(chatID, "assistant", answer); err != nil {
+				s.events.Emit("inference-error", "save assistant message: "+err.Error())
+				s.finishGeneration()
+				return
+			}
+		}
+		s.events.Emit("inference-done", strconv.FormatInt(chatID, 10))
+		s.finishGeneration()
+	}()
+	return nil
 }
 
 func (s *ChatService) send(chatID int64, content string, maxTokens int32, collectionID int64) error {
@@ -251,6 +300,38 @@ func sourcesFooter(sources []rag.Source) string {
 		fmt.Fprintf(&sb, "\n[%d] %s", i+1, src.DocumentName)
 	}
 	return sb.String()
+}
+
+// CompleteChat runs a synchronous completion over the given messages
+// (used by the OpenAI-compatible server). It does not persist anything.
+func (s *ChatService) CompleteChat(messages []inference.ChatMessage, maxTokens int32) (string, error) {
+	s.mu.Lock()
+	model := s.model
+	generating := s.generating
+	s.mu.Unlock()
+	if model == nil {
+		return "", errors.New("no model loaded")
+	}
+	if generating {
+		return "", errors.New("busy generating")
+	}
+	if len(messages) == 0 {
+		return "", errors.New("messages must not be empty")
+	}
+	if maxTokens <= 0 {
+		maxTokens = 256
+	}
+	prompt, err := model.ApplyChatTemplate(messages, true)
+	if err != nil {
+		return "", fmt.Errorf("apply chat template: %w", err)
+	}
+	params := inference.DefaultSamplerParams()
+	params.MaxTokens = maxTokens
+	var sb strings.Builder
+	if err := model.Complete(prompt, params, func(piece string) { sb.WriteString(piece) }); err != nil {
+		return "", err
+	}
+	return strings.TrimSpace(sb.String()), nil
 }
 
 // Close releases the loaded model. The store is closed by main.

@@ -5,6 +5,7 @@ import { useTheme, type Theme } from './composables/useTheme'
 import * as ChatService from '../bindings/github.com/supersonictw/gpt4all-wails/chatservice'
 import ModelsView from './components/ModelsView.vue'
 import DocsView from './components/DocsView.vue'
+import ServerView from './components/ServerView.vue'
 import * as LocalDocsService from '../bindings/github.com/supersonictw/gpt4all-wails/localdocsservice'
 import type { Collection } from '../bindings/github.com/supersonictw/gpt4all-wails/store/models'
 interface RAGSourceInfo {
@@ -15,7 +16,8 @@ import type { Chat, Message } from '../bindings/github.com/supersonictw/gpt4all-
 
 const { theme, setTheme, initTheme } = useTheme()
 
-const view = ref<'chat' | 'models' | 'docs'>('chat')
+const view = ref<'chat' | 'models' | 'docs' | 'server'>('chat')
+const toolsEnabled = ref(false)
 const collections = ref<Collection[]>([])
 const activeCollectionID = ref<number>(0)
 const ragSources = ref<RAGSourceInfo[]>([])
@@ -145,7 +147,9 @@ async function send() {
   streaming.value = ''
 
   try {
-    if (activeCollectionID.value !== 0) {
+    if (toolsEnabled.value) {
+      await ChatService.SendMessageWithTools(chatID, content)
+    } else if (activeCollectionID.value !== 0) {
       await ChatService.SendMessageWithDocs(chatID, content, activeCollectionID.value, 256)
     } else {
       await ChatService.SendMessage(chatID, content, 256)
@@ -170,7 +174,7 @@ const options: { value: Theme; label: string }[] = [
         <h1 class="text-base font-semibold">GPT4All Wails</h1>
         <nav class="flex gap-1 rounded-lg border bg-card p-1">
           <button
-            v-for="v in (['chat', 'models', 'docs'] as const)"
+            v-for="v in (['chat', 'models', 'docs', 'server'] as const)"
             :key="v"
             type="button"
             class="rounded-md px-3 py-0.5 text-xs capitalize transition-colors"
@@ -238,6 +242,7 @@ const options: { value: Theme; label: string }[] = [
       <!-- Main -->
       <ModelsView v-if="view === 'models'" @use-model="useModel" />
       <DocsView v-else-if="view === 'docs'" />
+      <ServerView v-else-if="view === 'server'" />
       <main v-else class="flex min-w-0 flex-1 flex-col gap-3 p-4">
         <section class="flex items-center gap-2">
           <input
@@ -268,6 +273,10 @@ const options: { value: Theme; label: string }[] = [
           <span v-if="activeCollectionID !== 0" class="text-xs text-muted-foreground">
             Answers will cite indexed documents
           </span>
+          <label class="ml-auto flex items-center gap-1 text-xs text-muted-foreground">
+            <input v-model="toolsEnabled" type="checkbox" class="accent-primary" />
+            Tools
+          </label>
         </section>
 
         <section class="min-h-0 flex-1 space-y-3 overflow-y-auto rounded-md border bg-card p-4">
