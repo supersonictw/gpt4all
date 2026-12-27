@@ -8,7 +8,9 @@ import type { Events } from "@wailsio/runtime";
 declare module "@wailsio/runtime" {
     namespace Events {
         interface CustomEvents {
-            "time": string;
+            "inference-done": string;
+            "inference-error": string;
+            "inference-token": string;
         }
     }
 }
