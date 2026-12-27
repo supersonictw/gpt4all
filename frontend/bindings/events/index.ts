@@ -9,6 +9,21 @@ import type {} from "../github.com/wailsapp/wails/v3/internal/eventdata.js";
 import "../github.com/wailsapp/wails/v3/internal/eventcreate.js";
 
 /**
+ * Name of the custom event "download-done".
+ */
+export const DownloadDone = "download-done";
+
+/**
+ * Name of the custom event "download-error".
+ */
+export const DownloadError = "download-error";
+
+/**
+ * Name of the custom event "download-progress".
+ */
+export const DownloadProgress = "download-progress";
+
+/**
  * Name of the custom event "inference-done".
  */
 export const InferenceDone = "inference-done";

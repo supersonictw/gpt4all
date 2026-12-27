@@ -5,9 +5,16 @@
 // @ts-ignore: Unused imports
 import type { Events } from "@wailsio/runtime";
 
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore: Unused imports
+import type * as models$0 from "../../../../supersonictw/gpt4all-wails/models/models.js";
+
 declare module "@wailsio/runtime" {
     namespace Events {
         interface CustomEvents {
+            "download-done": string;
+            "download-error": string;
+            "download-progress": models$0.DownloadProgress;
             "inference-done": string;
             "inference-error": string;
             "inference-token": string;

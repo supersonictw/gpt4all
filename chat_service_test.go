@@ -35,7 +35,7 @@ func (f *fakeSink) Emit(name string, data ...any) bool {
 		d = data[0]
 	}
 	f.events = append(f.events, fakeEvent{name: name, data: d})
-	if name == "inference-done" || name == "inference-error" {
+	if name == "inference-done" || name == "inference-error" || name == "download-done" || name == "download-error" {
 		select {
 		case f.done <- struct{}{}:
 		default:

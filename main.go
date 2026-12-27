@@ -6,6 +6,7 @@ import (
 
 	"github.com/wailsapp/wails/v3/pkg/application"
 
+	"github.com/supersonictw/gpt4all-wails/models"
 	"github.com/supersonictw/gpt4all-wails/store"
 )
 
@@ -23,6 +24,9 @@ func init() {
 	application.RegisterEvent[string]("inference-token")
 	application.RegisterEvent[string]("inference-done")
 	application.RegisterEvent[string]("inference-error")
+	application.RegisterEvent[models.DownloadProgress]("download-progress")
+	application.RegisterEvent[string]("download-done")
+	application.RegisterEvent[string]("download-error")
 }
 
 func main() {
@@ -36,12 +40,14 @@ func main() {
 	}
 
 	chatSvc := &ChatService{store: st}
+	modelSvc := NewModelService(nil, dataDir)
 
 	app := application.New(application.Options{
 		Name:        "gpt4all-wails",
 		Description: "GPT4All desktop chat app rewritten with Wails 3 (Go + Vue3)",
 		Services: []application.Service{
 			application.NewService(chatSvc),
+			application.NewService(modelSvc),
 		},
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),
@@ -51,8 +57,9 @@ func main() {
 		},
 	})
 
-	// The service emits streaming tokens through the app's event bus.
+	// The services emit streaming tokens through the app's event bus.
 	chatSvc.events = app.Event
+	modelSvc.events = app.Event
 
 	app.OnShutdown(func() {
 		chatSvc.Close()

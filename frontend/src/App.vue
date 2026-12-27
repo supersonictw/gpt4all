@@ -3,9 +3,12 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import { Events } from '@wailsio/runtime'
 import { useTheme, type Theme } from './composables/useTheme'
 import * as ChatService from '../bindings/github.com/supersonictw/gpt4all-wails/chatservice'
+import ModelsView from './components/ModelsView.vue'
 import type { Chat, Message } from '../bindings/github.com/supersonictw/gpt4all-wails/store/models'
 
 const { theme, setTheme, initTheme } = useTheme()
+
+const view = ref<'chat' | 'models'>('chat')
 
 const chats = ref<Chat[]>([])
 const activeChatID = ref<number | null>(null)
@@ -81,6 +84,12 @@ async function deleteChat(id: number) {
   await refreshChats()
 }
 
+function useModel(path: string) {
+  modelPath.value = path
+  view.value = 'chat'
+  loadModel()
+}
+
 async function loadModel() {
   modelStatus.value = 'loading...'
   error.value = ''
@@ -134,7 +143,25 @@ const options: { value: Theme; label: string }[] = [
 <template>
   <div class="flex h-full flex-col bg-background text-foreground">
     <header class="flex items-center justify-between border-b px-4 py-2">
-      <h1 class="text-base font-semibold">GPT4All Wails</h1>
+      <div class="flex items-center gap-4">
+        <h1 class="text-base font-semibold">GPT4All Wails</h1>
+        <nav class="flex gap-1 rounded-lg border bg-card p-1">
+          <button
+            v-for="v in (['chat', 'models'] as const)"
+            :key="v"
+            type="button"
+            class="rounded-md px-3 py-0.5 text-xs capitalize transition-colors"
+            :class="
+              view === v
+                ? 'bg-primary text-primary-foreground'
+                : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
+            "
+            @click="view = v"
+          >
+            {{ v }}
+          </button>
+        </nav>
+      </div>
       <div class="flex gap-1 rounded-lg border bg-card p-1">
         <button
           v-for="option in options"
@@ -186,7 +213,8 @@ const options: { value: Theme; label: string }[] = [
       </aside>
 
       <!-- Main -->
-      <main class="flex min-w-0 flex-1 flex-col gap-3 p-4">
+      <ModelsView v-if="view === 'models'" @use-model="useModel" />
+      <main v-else class="flex min-w-0 flex-1 flex-col gap-3 p-4">
         <section class="flex items-center gap-2">
           <input
             v-model="modelPath"
