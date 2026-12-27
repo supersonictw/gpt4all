@@ -35,9 +35,10 @@ func DefaultSamplerParams() SamplerParams {
 // Model is a loaded GGUF model with a generation context.
 // It is NOT safe for concurrent use; Complete serializes internally.
 type Model struct {
-	h      *pocHandle
-	mu     sync.Mutex
-	closed bool
+	h         *pocHandle
+	mu        sync.Mutex
+	closed    bool
+	embedding bool
 }
 
 // LoadModel loads a GGUF model from path with the given context and batch
@@ -99,6 +100,32 @@ func (m *Model) Complete(prompt string, params SamplerParams, onToken func(piece
 		pos++
 	}
 	return nil
+}
+
+// LoadEmbeddingModel loads a GGUF model for embedding generation
+// (mean-pooled sentence embeddings via llama.cpp).
+func LoadEmbeddingModel(path string, nCtx, nBatch int32) (*Model, error) {
+	m, err := LoadModel(path, nCtx, nBatch)
+	if err != nil {
+		return nil, err
+	}
+	pocSetEmbeddings(m.h, true)
+	m.embedding = true
+	return m, nil
+}
+
+// Embed returns the mean-pooled embedding vector for text.
+// The model must have been loaded with LoadEmbeddingModel.
+func (m *Model) Embed(text string) ([]float32, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.closed {
+		return nil, errors.New("model is closed")
+	}
+	if !m.embedding {
+		return nil, errors.New("not an embedding model")
+	}
+	return pocEmbed(m.h, text)
 }
 
 // ApplyChatTemplate formats messages with the model's built-in chat template

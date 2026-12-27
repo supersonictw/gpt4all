@@ -24,6 +24,21 @@ export const DownloadError = "download-error";
 export const DownloadProgress = "download-progress";
 
 /**
+ * Name of the custom event "index-done".
+ */
+export const IndexDone = "index-done";
+
+/**
+ * Name of the custom event "index-error".
+ */
+export const IndexError = "index-error";
+
+/**
+ * Name of the custom event "index-progress".
+ */
+export const IndexProgress = "index-progress";
+
+/**
  * Name of the custom event "inference-done".
  */
 export const InferenceDone = "inference-done";
@@ -37,4 +52,9 @@ export const InferenceError = "inference-error";
  * Name of the custom event "inference-token".
  */
 export const InferenceToken = "inference-token";
+
+/**
+ * Name of the custom event "rag-sources".
+ */
+export const RagSources = "rag-sources";
 

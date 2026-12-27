@@ -13,6 +13,26 @@ export interface Chat {
 }
 
 /**
+ * Collection is a named group of documents for LocalDocs RAG.
+ */
+export interface Collection {
+    "ID": number;
+    "Name": string;
+    "CreatedAt": string;
+}
+
+/**
+ * Document is an indexed file within a collection.
+ */
+export interface Document {
+    "ID": number;
+    "CollectionID": number;
+    "Name": string;
+    "SourcePath": string;
+    "CreatedAt": string;
+}
+
+/**
  * Message is a single chat message.
  */
 export interface Message {

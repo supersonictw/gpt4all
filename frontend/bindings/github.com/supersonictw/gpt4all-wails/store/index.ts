@@ -3,5 +3,7 @@
 
 export type {
     Chat,
+    Collection,
+    Document,
     Message
 } from "./models.js";

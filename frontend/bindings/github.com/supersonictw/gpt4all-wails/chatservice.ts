@@ -7,6 +7,7 @@
  *   - "inference-token" (string): one text piece per event
  *   - "inference-done"  (string): the chat ID that finished generating
  *   - "inference-error" (string): error message
+ *   - "rag-sources"     (string): JSON array of RAGSourceInfo (RAG only)
  * @module
  */
 
@@ -88,4 +89,13 @@ export function RenameChat(id: number, name: string): $CancellablePromise<void> 
  */
 export function SendMessage(chatID: number, content: string, maxTokens: number): $CancellablePromise<void> {
     return $Call.ByID(1063940756, chatID, content, maxTokens);
+}
+
+/**
+ * SendMessageWithDocs is SendMessage augmented with LocalDocs retrieval:
+ * the top-k most relevant chunks of the collection are injected into the
+ * prompt and citations are emitted via "rag-sources".
+ */
+export function SendMessageWithDocs(chatID: number, content: string, collectionID: number, maxTokens: number): $CancellablePromise<void> {
+    return $Call.ByID(4253919171, chatID, content, collectionID, maxTokens);
 }

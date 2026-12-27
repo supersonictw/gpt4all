@@ -197,11 +197,58 @@ static int32_t poc_apply_template(poc_handle * h, const char ** roles, const cha
     free(msgs);
     return rc;
 }
+
+// poc_set_embeddings enables or disables embedding output on the context.
+static void poc_set_embeddings(poc_handle * h, bool enabled) {
+    llama_set_embeddings(h->ctx, enabled);
+}
+
+// poc_n_embd returns the model's embedding dimension.
+static int32_t poc_n_embd(poc_handle * h) {
+    return llama_model_n_embd(h->model);
+}
+
+// poc_embed computes a mean-pooled embedding for text. The context memory is
+// cleared first so repeated calls are independent. Returns the embedding
+// dimension, or a negative value on error. The vector is written into out
+// (caller provides at least llama_model_n_embd floats).
+static int32_t poc_embed(poc_handle * h, const char * text, float * out, int32_t outlen) {
+    llama_memory_clear(llama_get_memory(h->ctx), true);
+
+    int32_t cap = 4096;
+    llama_token * tokens = malloc(sizeof(llama_token) * cap);
+    int32_t n = llama_tokenize(h->vocab, text, (int32_t) strlen(text), tokens, cap, true, true);
+    if (n <= 0 || n >= cap) { free(tokens); return -1; }
+
+    llama_batch_ext_clear(h->batch);
+    for (int32_t i = 0; i < n; i++) {
+        int32_t idx = llama_batch_ext_add_token(h->batch, 0, tokens[i]);
+        if (idx < 0) { free(tokens); return -2; }
+        llama_pos pos = i;
+        if (!llama_batch_ext_set_pos(h->batch, idx, &pos)) { free(tokens); return -3; }
+        if (!llama_batch_ext_set_output_embd(h->batch, idx, true)) { free(tokens); return -4; }
+    }
+    int32_t rc = llama_process(h->ctx, LLAMA_PROCESS_TYPE_DECODE, h->batch);
+    free(tokens);
+    if (rc != 0) return -5;
+
+    int32_t n_embd = llama_model_n_embd(h->model);
+    if (outlen < n_embd) return -6;
+    memset(out, 0, (size_t) n_embd * sizeof(float));
+    for (int32_t i = 0; i < n; i++) {
+        float * emb = llama_get_embeddings_ith(h->ctx, i);
+        if (emb == NULL) return -7;
+        for (int32_t j = 0; j < n_embd; j++) out[j] += emb[j];
+    }
+    for (int32_t j = 0; j < n_embd; j++) out[j] /= (float) n;
+    return n_embd;
+}
 */
 import "C"
 
 import (
 	"errors"
+	"fmt"
 	"unsafe"
 )
 
@@ -358,4 +405,30 @@ func pocApplyTemplate(h *pocHandle, msgs []ChatMessage, addAssistant bool) (stri
 		}
 		buflen = rc + 1
 	}
+}
+
+func pocSetEmbeddings(h *pocHandle, enabled bool) {
+	C.poc_set_embeddings((*C.poc_handle)(h), C.bool(enabled))
+}
+
+// pocEmbed computes the mean-pooled embedding vector for text.
+func pocEmbed(h *pocHandle, text string) ([]float32, error) {
+	ctext := C.CString(text)
+	defer C.free(unsafe.Pointer(ctext))
+
+	nEmbd := int(C.poc_n_embd((*C.poc_handle)(h)))
+	if nEmbd <= 0 {
+		return nil, errors.New("invalid embedding dimension")
+	}
+	out := make([]float32, nEmbd)
+	rc := C.poc_embed(
+		(*C.poc_handle)(h),
+		ctext,
+		(*C.float)(unsafe.Pointer(&out[0])),
+		C.int32_t(nEmbd),
+	)
+	if rc < 0 {
+		return nil, fmt.Errorf("poc_embed failed: %d", rc)
+	}
+	return out[:int(rc)], nil
 }

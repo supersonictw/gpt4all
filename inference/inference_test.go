@@ -2,6 +2,7 @@ package inference
 
 import (
 	"fmt"
+	"math"
 	"os"
 	"strings"
 	"testing"
@@ -68,4 +69,55 @@ func TestComplete(t *testing.T) {
 	if len(out) == 0 {
 		t.Fatal("no tokens generated")
 	}
+}
+
+// TestEmbed verifies mean-pooled embedding generation.
+func TestEmbed(t *testing.T) {
+	modelPath := os.Getenv("GPT4ALL_WAILS_TEST_MODEL")
+	if modelPath == "" {
+		t.Skip("set GPT4ALL_WAILS_TEST_MODEL to a GGUF model path")
+	}
+
+	m, err := LoadEmbeddingModel(modelPath, 2048, 512)
+	if err != nil {
+		t.Fatalf("LoadEmbeddingModel: %v", err)
+	}
+	defer m.Close()
+
+	a, err := m.Embed("The capital of France is Paris")
+	if err != nil {
+		t.Fatalf("Embed: %v", err)
+	}
+	b, err := m.Embed("Paris is the capital of France")
+	if err != nil {
+		t.Fatalf("Embed: %v", err)
+	}
+	c, err := m.Embed("Quantum chromodynamics lattice gauge theory")
+	if err != nil {
+		t.Fatalf("Embed: %v", err)
+	}
+	if len(a) == 0 || len(a) != len(b) || len(a) != len(c) {
+		t.Fatalf("dimension mismatch: %d %d %d", len(a), len(b), len(c))
+	}
+	t.Logf("embedding dim: %d", len(a))
+
+	simAB := cosineSimilarity(a, b)
+	simAC := cosineSimilarity(a, c)
+	t.Logf("cos(a,b)=%.4f cos(a,c)=%.4f", simAB, simAC)
+	if simAB <= simAC {
+		t.Errorf("expected semantically similar pair to score higher: ab=%.4f ac=%.4f", simAB, simAC)
+	}
+}
+
+func cosineSimilarity(a, b []float32) float64 {
+	var dot, na, nb float64
+	for i := range a {
+		dot += float64(a[i]) * float64(b[i])
+		na += float64(a[i]) * float64(a[i])
+		nb += float64(b[i]) * float64(b[i])
+	}
+	if na == 0 || nb == 0 {
+		return 0
+	}
+	return dot / (math.Sqrt(na) * math.Sqrt(nb))
 }

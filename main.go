@@ -27,6 +27,10 @@ func init() {
 	application.RegisterEvent[models.DownloadProgress]("download-progress")
 	application.RegisterEvent[string]("download-done")
 	application.RegisterEvent[string]("download-error")
+	application.RegisterEvent[IndexProgress]("index-progress")
+	application.RegisterEvent[string]("index-done")
+	application.RegisterEvent[string]("index-error")
+	application.RegisterEvent[string]("rag-sources")
 }
 
 func main() {
@@ -41,6 +45,8 @@ func main() {
 
 	chatSvc := &ChatService{store: st}
 	modelSvc := NewModelService(nil, dataDir)
+	localDocsSvc := NewLocalDocsService(nil, st)
+	chatSvc.docs = localDocsSvc
 
 	app := application.New(application.Options{
 		Name:        "gpt4all-wails",
@@ -48,6 +54,7 @@ func main() {
 		Services: []application.Service{
 			application.NewService(chatSvc),
 			application.NewService(modelSvc),
+			application.NewService(localDocsSvc),
 		},
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),
@@ -60,9 +67,11 @@ func main() {
 	// The services emit streaming tokens through the app's event bus.
 	chatSvc.events = app.Event
 	modelSvc.events = app.Event
+	localDocsSvc.events = app.Event
 
 	app.OnShutdown(func() {
 		chatSvc.Close()
+		localDocsSvc.Close()
 		st.Close()
 	})
 

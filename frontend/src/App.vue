@@ -4,11 +4,21 @@ import { Events } from '@wailsio/runtime'
 import { useTheme, type Theme } from './composables/useTheme'
 import * as ChatService from '../bindings/github.com/supersonictw/gpt4all-wails/chatservice'
 import ModelsView from './components/ModelsView.vue'
+import DocsView from './components/DocsView.vue'
+import * as LocalDocsService from '../bindings/github.com/supersonictw/gpt4all-wails/localdocsservice'
+import type { Collection } from '../bindings/github.com/supersonictw/gpt4all-wails/store/models'
+interface RAGSourceInfo {
+  document: string
+  score: number
+}
 import type { Chat, Message } from '../bindings/github.com/supersonictw/gpt4all-wails/store/models'
 
 const { theme, setTheme, initTheme } = useTheme()
 
-const view = ref<'chat' | 'models'>('chat')
+const view = ref<'chat' | 'models' | 'docs'>('chat')
+const collections = ref<Collection[]>([])
+const activeCollectionID = ref<number>(0)
+const ragSources = ref<RAGSourceInfo[]>([])
 
 const chats = ref<Chat[]>([])
 const activeChatID = ref<number | null>(null)
@@ -32,6 +42,7 @@ onMounted(async () => {
     Events.On('inference-done', async () => {
       generating.value = false
       streaming.value = ''
+      ragSources.value = []
       await loadMessages()
       await refreshChats()
     }),
@@ -40,8 +51,16 @@ onMounted(async () => {
       streaming.value = ''
       error.value = (e as { data: string }).data ?? 'unknown error'
     }),
+    Events.On('rag-sources', (e) => {
+      try {
+        ragSources.value = JSON.parse((e as { data: string }).data ?? '[]')
+      } catch {
+        ragSources.value = []
+      }
+    }),
   ]
   await refreshChats()
+  collections.value = (await LocalDocsService.ListCollections()) ?? []
 })
 
 onUnmounted(() => {
@@ -126,7 +145,11 @@ async function send() {
   streaming.value = ''
 
   try {
-    await ChatService.SendMessage(chatID, content, 256)
+    if (activeCollectionID.value !== 0) {
+      await ChatService.SendMessageWithDocs(chatID, content, activeCollectionID.value, 256)
+    } else {
+      await ChatService.SendMessage(chatID, content, 256)
+    }
   } catch (err) {
     generating.value = false
     error.value = String(err)
@@ -147,7 +170,7 @@ const options: { value: Theme; label: string }[] = [
         <h1 class="text-base font-semibold">GPT4All Wails</h1>
         <nav class="flex gap-1 rounded-lg border bg-card p-1">
           <button
-            v-for="v in (['chat', 'models'] as const)"
+            v-for="v in (['chat', 'models', 'docs'] as const)"
             :key="v"
             type="button"
             class="rounded-md px-3 py-0.5 text-xs capitalize transition-colors"
@@ -214,6 +237,7 @@ const options: { value: Theme; label: string }[] = [
 
       <!-- Main -->
       <ModelsView v-if="view === 'models'" @use-model="useModel" />
+      <DocsView v-else-if="view === 'docs'" />
       <main v-else class="flex min-w-0 flex-1 flex-col gap-3 p-4">
         <section class="flex items-center gap-2">
           <input
@@ -230,6 +254,20 @@ const options: { value: Theme; label: string }[] = [
             Load model
           </button>
           <span class="text-xs text-muted-foreground">{{ modelStatus }}</span>
+        </section>
+
+        <section class="flex items-center gap-2">
+          <label class="text-xs text-muted-foreground">LocalDocs:</label>
+          <select
+            v-model="activeCollectionID"
+            class="h-8 rounded-md border bg-card px-2 text-xs outline-none focus:ring-2 focus:ring-ring"
+          >
+            <option :value="0">None</option>
+            <option v-for="c in collections" :key="c.ID" :value="c.ID">{{ c.Name }}</option>
+          </select>
+          <span v-if="activeCollectionID !== 0" class="text-xs text-muted-foreground">
+            Answers will cite indexed documents
+          </span>
         </section>
 
         <section class="min-h-0 flex-1 space-y-3 overflow-y-auto rounded-md border bg-card p-4">
@@ -252,6 +290,12 @@ const options: { value: Theme; label: string }[] = [
           <div v-if="streaming" class="flex justify-start">
             <div class="max-w-[80%] whitespace-pre-wrap rounded-lg bg-secondary px-3 py-2 text-sm text-secondary-foreground">
               {{ streaming }}<span class="animate-pulse">▍</span>
+            </div>
+          </div>
+          <div v-if="ragSources.length > 0" class="flex justify-start">
+            <div class="max-w-[80%] rounded-lg border border-dashed px-3 py-2 text-xs text-muted-foreground">
+              Sources:
+              <span v-for="(s, i) in ragSources" :key="i">[{{ i + 1 }}] {{ s.document }} ({{ s.score.toFixed(2) }}) </span>
             </div>
           </div>
         </section>

@@ -7,6 +7,9 @@ import type { Events } from "@wailsio/runtime";
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore: Unused imports
+import type * as main$0 from "../../../../supersonictw/gpt4all-wails/models.js";
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore: Unused imports
 import type * as models$0 from "../../../../supersonictw/gpt4all-wails/models/models.js";
 
 declare module "@wailsio/runtime" {
@@ -15,9 +18,13 @@ declare module "@wailsio/runtime" {
             "download-done": string;
             "download-error": string;
             "download-progress": models$0.DownloadProgress;
+            "index-done": string;
+            "index-error": string;
+            "index-progress": main$0.IndexProgress;
             "inference-done": string;
             "inference-error": string;
             "inference-token": string;
+            "rag-sources": string;
         }
     }
 }

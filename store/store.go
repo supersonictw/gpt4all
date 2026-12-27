@@ -3,8 +3,10 @@ package store
 
 import (
 	"database/sql"
+	"encoding/binary"
 	"errors"
 	"fmt"
+	"math"
 	"os"
 	"path/filepath"
 	"time"
@@ -90,6 +92,27 @@ func (s *Store) migrate() error {
 			created_at TEXT NOT NULL
 		);
 		CREATE INDEX IF NOT EXISTS idx_messages_chat_id ON messages(chat_id);
+		CREATE TABLE IF NOT EXISTS collections (
+			id         INTEGER PRIMARY KEY AUTOINCREMENT,
+			name       TEXT NOT NULL,
+			created_at TEXT NOT NULL
+		);
+		CREATE TABLE IF NOT EXISTS documents (
+			id            INTEGER PRIMARY KEY AUTOINCREMENT,
+			collection_id INTEGER NOT NULL REFERENCES collections(id) ON DELETE CASCADE,
+			name          TEXT NOT NULL,
+			source_path   TEXT NOT NULL DEFAULT '',
+			created_at    TEXT NOT NULL
+		);
+		CREATE TABLE IF NOT EXISTS chunks (
+			id          INTEGER PRIMARY KEY AUTOINCREMENT,
+			document_id INTEGER NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
+			chunk_index INTEGER NOT NULL,
+			content     TEXT NOT NULL,
+			embedding   BLOB NOT NULL
+		);
+		CREATE INDEX IF NOT EXISTS idx_chunks_document_id ON chunks(document_id);
+		CREATE INDEX IF NOT EXISTS idx_documents_collection_id ON documents(collection_id);
 	`)
 	return err
 }
@@ -231,4 +254,196 @@ func mustTime(rfc3339 string) time.Time {
 		return time.Time{}
 	}
 	return t
+}
+
+// Collection is a named group of documents for LocalDocs RAG.
+type Collection struct {
+	ID        int64
+	Name      string
+	CreatedAt time.Time
+}
+
+// Document is an indexed file within a collection.
+type Document struct {
+	ID           int64
+	CollectionID int64
+	Name         string
+	SourcePath   string
+	CreatedAt    time.Time
+}
+
+// Chunk is a text segment with its embedding vector.
+type Chunk struct {
+	ID         int64
+	DocumentID int64
+	ChunkIndex int
+	Content    string
+	Embedding  []float32
+}
+
+// CreateCollection inserts a new collection.
+func (s *Store) CreateCollection(name string) (*Collection, error) {
+	if name == "" {
+		return nil, errors.New("collection name must not be empty")
+	}
+	now := time.Now().UTC().Format(time.RFC3339)
+	res, err := s.db.Exec(`INSERT INTO collections (name, created_at) VALUES (?, ?)`, name, now)
+	if err != nil {
+		return nil, err
+	}
+	id, err := res.LastInsertId()
+	if err != nil {
+		return nil, err
+	}
+	return &Collection{ID: id, Name: name, CreatedAt: mustTime(now)}, nil
+}
+
+// ListCollections returns all collections.
+func (s *Store) ListCollections() ([]Collection, error) {
+	rows, err := s.db.Query(`SELECT id, name, created_at FROM collections ORDER BY id ASC`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []Collection
+	for rows.Next() {
+		var c Collection
+		var created string
+		if err := rows.Scan(&c.ID, &c.Name, &created); err != nil {
+			return nil, err
+		}
+		c.CreatedAt = mustTime(created)
+		out = append(out, c)
+	}
+	return out, rows.Err()
+}
+
+// DeleteCollection removes a collection and its documents and chunks.
+func (s *Store) DeleteCollection(id int64) error {
+	tx, err := s.db.Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if _, err := tx.Exec(`DELETE FROM chunks WHERE document_id IN (SELECT id FROM documents WHERE collection_id = ?)`, id); err != nil {
+		return err
+	}
+	if _, err := tx.Exec(`DELETE FROM documents WHERE collection_id = ?`, id); err != nil {
+		return err
+	}
+	res, err := tx.Exec(`DELETE FROM collections WHERE id = ?`, id)
+	if err != nil {
+		return err
+	}
+	if n, _ := res.RowsAffected(); n == 0 {
+		return errors.New("collection not found")
+	}
+	return tx.Commit()
+}
+
+// AddDocument inserts a document into a collection.
+func (s *Store) AddDocument(collectionID int64, name, sourcePath string) (*Document, error) {
+	now := time.Now().UTC().Format(time.RFC3339)
+	res, err := s.db.Exec(
+		`INSERT INTO documents (collection_id, name, source_path, created_at) VALUES (?, ?, ?, ?)`,
+		collectionID, name, sourcePath, now,
+	)
+	if err != nil {
+		return nil, err
+	}
+	id, err := res.LastInsertId()
+	if err != nil {
+		return nil, err
+	}
+	return &Document{ID: id, CollectionID: collectionID, Name: name, SourcePath: sourcePath, CreatedAt: mustTime(now)}, nil
+}
+
+// ListDocuments returns a collection's documents.
+func (s *Store) ListDocuments(collectionID int64) ([]Document, error) {
+	rows, err := s.db.Query(
+		`SELECT id, collection_id, name, source_path, created_at FROM documents WHERE collection_id = ? ORDER BY id ASC`,
+		collectionID,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []Document
+	for rows.Next() {
+		var d Document
+		var created string
+		if err := rows.Scan(&d.ID, &d.CollectionID, &d.Name, &d.SourcePath, &created); err != nil {
+			return nil, err
+		}
+		d.CreatedAt = mustTime(created)
+		out = append(out, d)
+	}
+	return out, rows.Err()
+}
+
+// AddChunks inserts a document's chunks in one transaction.
+// Embeddings are stored as little-endian float32 blobs.
+func (s *Store) AddChunks(documentID int64, contents []string, embeddings [][]float32) error {
+	if len(contents) != len(embeddings) {
+		return errors.New("contents and embeddings length mismatch")
+	}
+	tx, err := s.db.Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	stmt, err := tx.Prepare(`INSERT INTO chunks (document_id, chunk_index, content, embedding) VALUES (?, ?, ?, ?)`)
+	if err != nil {
+		return err
+	}
+	defer stmt.Close()
+	for i, content := range contents {
+		if _, err := stmt.Exec(documentID, i, content, floatsToBlob(embeddings[i])); err != nil {
+			return err
+		}
+	}
+	return tx.Commit()
+}
+
+// ListChunksWithDocs returns collection chunks with originating document names.
+func (s *Store) ListChunksWithDocs(collectionID int64) ([]Chunk, []string, error) {
+	rows, err := s.db.Query(`
+		SELECT c.id, c.document_id, c.chunk_index, c.content, c.embedding, d.name
+		FROM chunks c JOIN documents d ON c.document_id = d.id
+		WHERE d.collection_id = ? ORDER BY c.id ASC`, collectionID)
+	if err != nil {
+		return nil, nil, err
+	}
+	defer rows.Close()
+	var chunks []Chunk
+	var docNames []string
+	for rows.Next() {
+		var c Chunk
+		var blob []byte
+		var docName string
+		if err := rows.Scan(&c.ID, &c.DocumentID, &c.ChunkIndex, &c.Content, &blob, &docName); err != nil {
+			return nil, nil, err
+		}
+		c.Embedding = blobToFloats(blob)
+		chunks = append(chunks, c)
+		docNames = append(docNames, docName)
+	}
+	return chunks, docNames, rows.Err()
+}
+
+func floatsToBlob(f []float32) []byte {
+	buf := make([]byte, 4*len(f))
+	for i, v := range f {
+		binary.LittleEndian.PutUint32(buf[i*4:], math.Float32bits(v))
+	}
+	return buf
+}
+
+func blobToFloats(b []byte) []float32 {
+	n := len(b) / 4
+	out := make([]float32, n)
+	for i := 0; i < n; i++ {
+		out[i] = math.Float32frombits(binary.LittleEndian.Uint32(b[i*4:]))
+	}
+	return out
 }
