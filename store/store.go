@@ -113,6 +113,10 @@ func (s *Store) migrate() error {
 		);
 		CREATE INDEX IF NOT EXISTS idx_chunks_document_id ON chunks(document_id);
 		CREATE INDEX IF NOT EXISTS idx_documents_collection_id ON documents(collection_id);
+		CREATE TABLE IF NOT EXISTS settings (
+			key   TEXT PRIMARY KEY,
+			value TEXT NOT NULL
+		);
 	`)
 	return err
 }
@@ -446,4 +450,24 @@ func blobToFloats(b []byte) []float32 {
 		out[i] = math.Float32frombits(binary.LittleEndian.Uint32(b[i*4:]))
 	}
 	return out
+}
+
+// GetSetting returns the value for key, or def when unset.
+func (s *Store) GetSetting(key, def string) string {
+	var value string
+	err := s.db.QueryRow(`SELECT value FROM settings WHERE key = ?`, key).Scan(&value)
+	if err != nil {
+		return def
+	}
+	return value
+}
+
+// SetSetting upserts a setting value.
+func (s *Store) SetSetting(key, value string) error {
+	_, err := s.db.Exec(
+		`INSERT INTO settings (key, value) VALUES (?, ?)
+		 ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+		key, value,
+	)
+	return err
 }

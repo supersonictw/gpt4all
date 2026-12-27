@@ -108,3 +108,23 @@ func TestPersistenceAcrossOpen(t *testing.T) {
 		t.Fatalf("data did not survive reopen: %+v", msgs)
 	}
 }
+
+func TestSettings(t *testing.T) {
+	s := openTestStore(t)
+	if got := s.GetSetting("missing", "fallback"); got != "fallback" {
+		t.Errorf("expected fallback, got %q", got)
+	}
+	if err := s.SetSetting("server_port", "9090"); err != nil {
+		t.Fatalf("SetSetting: %v", err)
+	}
+	if got := s.GetSetting("server_port", ""); got != "9090" {
+		t.Errorf("expected 9090, got %q", got)
+	}
+	// Upsert overwrites.
+	if err := s.SetSetting("server_port", "8080"); err != nil {
+		t.Fatalf("SetSetting upsert: %v", err)
+	}
+	if got := s.GetSetting("server_port", ""); got != "8080" {
+		t.Errorf("expected 8080 after upsert, got %q", got)
+	}
+}

@@ -48,6 +48,7 @@ func main() {
 	localDocsSvc := NewLocalDocsService(nil, st)
 	chatSvc.docs = localDocsSvc
 	serverSvc := NewServerService(chatSvc)
+	settingsSvc := NewSettingsService(st)
 
 	app := application.New(application.Options{
 		Name:        "gpt4all-wails",
@@ -57,6 +58,7 @@ func main() {
 			application.NewService(modelSvc),
 			application.NewService(localDocsSvc),
 			application.NewService(serverSvc),
+			application.NewService(settingsSvc),
 		},
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),

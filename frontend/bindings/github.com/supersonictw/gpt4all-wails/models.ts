@@ -10,3 +10,13 @@ export interface IndexProgress {
     "Current": number;
     "Total": number;
 }
+
+/**
+ * Settings are the persisted application preferences.
+ */
+export interface Settings {
+    "chatModelPath": string;
+    "embeddingModelPath": string;
+    "serverPort": number;
+    "maxTokens": number;
+}

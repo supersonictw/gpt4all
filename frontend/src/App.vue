@@ -6,6 +6,9 @@ import * as ChatService from '../bindings/github.com/supersonictw/gpt4all-wails/
 import ModelsView from './components/ModelsView.vue'
 import DocsView from './components/DocsView.vue'
 import ServerView from './components/ServerView.vue'
+import SettingsView from './components/SettingsView.vue'
+import * as SettingsService from '../bindings/github.com/supersonictw/gpt4all-wails/settingsservice'
+import { initI18n, useI18n, type Locale } from './i18n'
 import * as LocalDocsService from '../bindings/github.com/supersonictw/gpt4all-wails/localdocsservice'
 import type { Collection } from '../bindings/github.com/supersonictw/gpt4all-wails/store/models'
 interface RAGSourceInfo {
@@ -15,8 +18,9 @@ interface RAGSourceInfo {
 import type { Chat, Message } from '../bindings/github.com/supersonictw/gpt4all-wails/store/models'
 
 const { theme, setTheme, initTheme } = useTheme()
+const { t, locale, setLocale } = useI18n()
 
-const view = ref<'chat' | 'models' | 'docs' | 'server'>('chat')
+const view = ref<'chat' | 'models' | 'docs' | 'server' | 'settings'>('chat')
 const toolsEnabled = ref(false)
 const collections = ref<Collection[]>([])
 const activeCollectionID = ref<number>(0)
@@ -29,7 +33,7 @@ const streaming = ref('')
 const generating = ref(false)
 
 const modelPath = ref('')
-const modelStatus = ref('no model loaded')
+const modelStatus = ref('')
 const input = ref('')
 const error = ref('')
 
@@ -37,6 +41,7 @@ let offs: (() => void)[] = []
 
 onMounted(async () => {
   initTheme()
+  initI18n()
   offs = [
     Events.On('inference-token', (e) => {
       streaming.value += (e as { data: string }).data ?? ''
@@ -63,6 +68,10 @@ onMounted(async () => {
   ]
   await refreshChats()
   collections.value = (await LocalDocsService.ListCollections()) ?? []
+  try {
+    const s = await SettingsService.GetSettings()
+    if (s.chatModelPath) modelPath.value = s.chatModelPath
+  } catch { /* settings optional */ }
 })
 
 onUnmounted(() => {
@@ -112,13 +121,13 @@ function useModel(path: string) {
 }
 
 async function loadModel() {
-  modelStatus.value = 'loading...'
+  modelStatus.value = t('chat.loading')
   error.value = ''
   try {
     await ChatService.LoadModel(modelPath.value)
-    modelStatus.value = 'model loaded'
+    modelStatus.value = t('chat.modelLoaded')
   } catch (err) {
-    modelStatus.value = 'load failed'
+    modelStatus.value = t('chat.loadFailed')
     error.value = String(err)
   }
 }
@@ -160,11 +169,15 @@ async function send() {
   }
 }
 
-const options: { value: Theme; label: string }[] = [
-  { value: 'light', label: 'Light' },
-  { value: 'dark', label: 'Dark' },
-  { value: 'system', label: 'System' },
+const options: { value: Theme; labelKey: string }[] = [
+  { value: 'light', labelKey: 'theme.light' },
+  { value: 'dark', labelKey: 'theme.dark' },
+  { value: 'system', labelKey: 'theme.system' },
 ]
+
+function toggleLocale() {
+  setLocale(locale.value === 'en' ? 'zh-TW' : 'en')
+}
 </script>
 
 <template>
@@ -174,7 +187,7 @@ const options: { value: Theme; label: string }[] = [
         <h1 class="text-base font-semibold">GPT4All Wails</h1>
         <nav class="flex gap-1 rounded-lg border bg-card p-1">
           <button
-            v-for="v in (['chat', 'models', 'docs', 'server'] as const)"
+            v-for="v in (['chat', 'models', 'docs', 'server', 'settings'] as const)"
             :key="v"
             type="button"
             class="rounded-md px-3 py-0.5 text-xs capitalize transition-colors"
@@ -185,7 +198,7 @@ const options: { value: Theme; label: string }[] = [
             "
             @click="view = v"
           >
-            {{ v }}
+            {{ t('tabs.' + v) }}
           </button>
         </nav>
       </div>
@@ -202,9 +215,17 @@ const options: { value: Theme; label: string }[] = [
           "
           @click="setTheme(option.value)"
         >
-          {{ option.label }}
+          {{ t(option.labelKey) }}
         </button>
       </div>
+      <button
+        type="button"
+        class="ml-2 rounded-md border px-2 py-1 text-xs text-muted-foreground hover:bg-accent"
+        :title="t('settings.language')"
+        @click="toggleLocale"
+      >
+        {{ locale === 'en' ? 'EN' : '繁中' }}
+      </button>
     </header>
 
     <div class="flex min-h-0 flex-1">
@@ -215,7 +236,7 @@ const options: { value: Theme; label: string }[] = [
           class="m-2 rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground hover:opacity-90"
           @click="newChat"
         >
-          + New chat
+          {{ t('chat.newChat') }}
         </button>
         <div class="min-h-0 flex-1 overflow-y-auto px-2 pb-2">
           <div
@@ -235,7 +256,7 @@ const options: { value: Theme; label: string }[] = [
               ×
             </button>
           </div>
-          <p v-if="chats.length === 0" class="px-2 py-1 text-xs text-muted-foreground">No chats yet</p>
+          <p v-if="chats.length === 0" class="px-2 py-1 text-xs text-muted-foreground">{{ t('chat.noChats') }}</p>
         </div>
       </aside>
 
@@ -243,12 +264,13 @@ const options: { value: Theme; label: string }[] = [
       <ModelsView v-if="view === 'models'" @use-model="useModel" />
       <DocsView v-else-if="view === 'docs'" />
       <ServerView v-else-if="view === 'server'" />
+      <SettingsView v-else-if="view === 'settings'" />
       <main v-else class="flex min-w-0 flex-1 flex-col gap-3 p-4">
         <section class="flex items-center gap-2">
           <input
             v-model="modelPath"
             type="text"
-            placeholder="/path/to/model.gguf"
+            :placeholder="t('chat.modelPathPlaceholder')"
             class="h-8 flex-1 rounded-md border bg-card px-3 text-xs outline-none focus:ring-2 focus:ring-ring"
           />
           <button
@@ -256,32 +278,32 @@ const options: { value: Theme; label: string }[] = [
             class="h-8 rounded-md bg-primary px-3 text-xs text-primary-foreground hover:opacity-90"
             @click="loadModel"
           >
-            Load model
+            {{ t('chat.loadModel') }}
           </button>
           <span class="text-xs text-muted-foreground">{{ modelStatus }}</span>
         </section>
 
         <section class="flex items-center gap-2">
-          <label class="text-xs text-muted-foreground">LocalDocs:</label>
+          <label class="text-xs text-muted-foreground">{{ t('chat.localDocs') }}</label>
           <select
             v-model="activeCollectionID"
             class="h-8 rounded-md border bg-card px-2 text-xs outline-none focus:ring-2 focus:ring-ring"
           >
-            <option :value="0">None</option>
+            <option :value="0">{{ t('chat.none') }}</option>
             <option v-for="c in collections" :key="c.ID" :value="c.ID">{{ c.Name }}</option>
           </select>
           <span v-if="activeCollectionID !== 0" class="text-xs text-muted-foreground">
-            Answers will cite indexed documents
+            {{ t('chat.citeHint') }}
           </span>
           <label class="ml-auto flex items-center gap-1 text-xs text-muted-foreground">
             <input v-model="toolsEnabled" type="checkbox" class="accent-primary" />
-            Tools
+            {{ t('chat.tools') }}
           </label>
         </section>
 
         <section class="min-h-0 flex-1 space-y-3 overflow-y-auto rounded-md border bg-card p-4">
           <p v-if="messages.length === 0 && !streaming" class="text-sm text-muted-foreground">
-            Select a chat and send a message to start.
+            {{ t('chat.empty') }}
           </p>
           <div
             v-for="m in messages"
@@ -303,7 +325,7 @@ const options: { value: Theme; label: string }[] = [
           </div>
           <div v-if="ragSources.length > 0" class="flex justify-start">
             <div class="max-w-[80%] rounded-lg border border-dashed px-3 py-2 text-xs text-muted-foreground">
-              Sources:
+              {{ t('chat.sources') }}
               <span v-for="(s, i) in ragSources" :key="i">[{{ i + 1 }}] {{ s.document }} ({{ s.score.toFixed(2) }}) </span>
             </div>
           </div>
@@ -315,7 +337,7 @@ const options: { value: Theme; label: string }[] = [
           <textarea
             v-model="input"
             rows="2"
-            placeholder="Type a message…"
+            :placeholder="t('chat.placeholder')"
             class="min-h-10 flex-1 resize-none rounded-md border bg-card p-2 text-sm outline-none focus:ring-2 focus:ring-ring"
             @keydown.enter.exact.prevent="send"
           ></textarea>
@@ -325,7 +347,7 @@ const options: { value: Theme; label: string }[] = [
             :disabled="generating || !input.trim()"
             @click="send"
           >
-            {{ generating ? '…' : 'Send' }}
+            {{ generating ? t('chat.generating') : t('chat.send') }}
           </button>
         </section>
       </main>

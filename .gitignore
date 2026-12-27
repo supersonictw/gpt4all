@@ -160,3 +160,9 @@ cmake-build-*
 bin
 frontend/dist
 frontend/node_modules
+build/bin/
+build/linux/appimage/build/
+build/linux/*.desktop
+build/darwin/*.app
+build/windows/*.exe
+build/linux/appimage/gpt4all-wails

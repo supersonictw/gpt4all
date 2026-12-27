@@ -5,13 +5,16 @@ import * as ChatService from "./chatservice.js";
 import * as LocalDocsService from "./localdocsservice.js";
 import * as ModelService from "./modelservice.js";
 import * as ServerService from "./serverservice.js";
+import * as SettingsService from "./settingsservice.js";
 export {
     ChatService,
     LocalDocsService,
     ModelService,
-    ServerService
+    ServerService,
+    SettingsService
 };
 
 export type {
-    IndexProgress
+    IndexProgress,
+    Settings
 } from "./models.js";
