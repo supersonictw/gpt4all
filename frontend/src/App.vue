@@ -2,59 +2,125 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 import { Events } from '@wailsio/runtime'
 import { useTheme, type Theme } from './composables/useTheme'
-import * as InferenceService from '../bindings/github.com/supersonictw/gpt4all-wails/inferenceservice'
+import * as ChatService from '../bindings/github.com/supersonictw/gpt4all-wails/chatservice'
+import type { Chat, Message } from '../bindings/github.com/supersonictw/gpt4all-wails/store/models'
 
 const { theme, setTheme, initTheme } = useTheme()
 
-const modelPath = ref('')
-const status = ref('no model loaded')
-const prompt = ref('Question: What is the capital of France?\nAnswer:')
-const output = ref('')
+const chats = ref<Chat[]>([])
+const activeChatID = ref<number | null>(null)
+const messages = ref<Message[]>([])
+const streaming = ref('')
 const generating = ref(false)
+
+const modelPath = ref('')
+const modelStatus = ref('no model loaded')
+const input = ref('')
+const error = ref('')
 
 let offs: (() => void)[] = []
 
-onMounted(() => {
+onMounted(async () => {
   initTheme()
   offs = [
     Events.On('inference-token', (e) => {
-      output.value += (e as { data: string }).data ?? ''
+      streaming.value += (e as { data: string }).data ?? ''
     }),
-    Events.On('inference-done', () => {
+    Events.On('inference-done', async () => {
       generating.value = false
-      status.value = 'done'
+      streaming.value = ''
+      await loadMessages()
+      await refreshChats()
     }),
     Events.On('inference-error', (e) => {
       generating.value = false
-      status.value = 'error: ' + ((e as { data: string }).data ?? 'unknown')
+      streaming.value = ''
+      error.value = (e as { data: string }).data ?? 'unknown error'
     }),
   ]
+  await refreshChats()
 })
 
 onUnmounted(() => {
   offs.forEach((off) => off())
 })
 
-async function loadModel() {
-  status.value = 'loading...'
-  try {
-    await InferenceService.LoadModel(modelPath.value)
-    status.value = 'model loaded'
-  } catch (err) {
-    status.value = 'load failed: ' + String(err)
+async function refreshChats() {
+  chats.value = (await ChatService.ListChats()) ?? []
+  if (activeChatID.value === null && chats.value.length > 0) {
+    await selectChat(chats.value[0].ID)
   }
 }
 
-async function generate() {
-  if (generating.value) return
-  output.value = ''
-  generating.value = true
-  status.value = 'generating...'
+async function selectChat(id: number) {
+  activeChatID.value = id
+  await loadMessages()
+}
+
+async function loadMessages() {
+  if (activeChatID.value === null) {
+    messages.value = []
+    return
+  }
+  messages.value = (await ChatService.GetMessages(activeChatID.value)) ?? []
+}
+
+async function newChat() {
+  const chat = await ChatService.CreateChat('New chat')
+  activeChatID.value = chat.ID
+  messages.value = []
+  await refreshChats()
+}
+
+async function deleteChat(id: number) {
+  await ChatService.DeleteChat(id)
+  if (activeChatID.value === id) {
+    activeChatID.value = null
+    messages.value = []
+  }
+  await refreshChats()
+}
+
+async function loadModel() {
+  modelStatus.value = 'loading...'
+  error.value = ''
   try {
-    await InferenceService.Generate(prompt.value, 128)
+    await ChatService.LoadModel(modelPath.value)
+    modelStatus.value = 'model loaded'
+  } catch (err) {
+    modelStatus.value = 'load failed'
+    error.value = String(err)
+  }
+}
+
+async function send() {
+  const content = input.value.trim()
+  if (!content || generating.value) return
+  error.value = ''
+
+  if (activeChatID.value === null) {
+    await newChat()
+  }
+  const chatID = activeChatID.value
+  if (chatID === null) return
+
+  // Optimistic user message; the persisted copy replaces it on done.
+  messages.value.push({
+    ID: -Date.now(),
+    ChatID: chatID,
+    Role: 'user',
+    Content: content,
+    CreatedAt: new Date().toISOString(),
+  })
+  input.value = ''
+  generating.value = true
+  streaming.value = ''
+
+  try {
+    await ChatService.SendMessage(chatID, content, 256)
   } catch (err) {
     generating.value = false
-    status.value = 'error: ' + String(err)
+    error.value = String(err)
   }
 }
 
@@ -67,14 +133,14 @@ const options: { value: Theme; label: string }[] = [
 
 <template>
   <div class="flex h-full flex-col bg-background text-foreground">
-    <header class="flex items-center justify-between border-b px-6 py-3">
-      <h1 class="text-lg font-semibold">GPT4All Wails</h1>
+    <header class="flex items-center justify-between border-b px-4 py-2">
+      <h1 class="text-base font-semibold">GPT4All Wails</h1>
       <div class="flex gap-1 rounded-lg border bg-card p-1">
         <button
           v-for="option in options"
           :key="option.value"
           type="button"
-          class="rounded-md px-3 py-1 text-sm transition-colors"
+          class="rounded-md px-2 py-0.5 text-xs transition-colors"
           :class="
             theme === option.value
               ? 'bg-primary text-primary-foreground'
@@ -87,43 +153,101 @@ const options: { value: Theme; label: string }[] = [
       </div>
     </header>
 
-    <main class="flex flex-1 flex-col gap-4 overflow-hidden p-6">
-      <section class="flex items-center gap-2">
-        <input
-          v-model="modelPath"
-          type="text"
-          placeholder="/path/to/model.gguf"
-          class="h-9 flex-1 rounded-md border bg-card px-3 text-sm outline-none focus:ring-2 focus:ring-ring"
-        />
+    <div class="flex min-h-0 flex-1">
+      <!-- Sidebar -->
+      <aside class="flex w-56 flex-col border-r bg-card">
         <button
           type="button"
-          class="h-9 rounded-md bg-primary px-4 text-sm text-primary-foreground hover:opacity-90"
-          @click="loadModel"
+          class="m-2 rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground hover:opacity-90"
+          @click="newChat"
         >
-          Load model
+          + New chat
         </button>
-        <span class="text-sm text-muted-foreground">{{ status }}</span>
-      </section>
+        <div class="min-h-0 flex-1 overflow-y-auto px-2 pb-2">
+          <div
+            v-for="chat in chats"
+            :key="chat.ID"
+            class="group mb-1 flex cursor-pointer items-center justify-between rounded-md px-2 py-1.5 text-sm"
+            :class="chat.ID === activeChatID ? 'bg-accent text-accent-foreground' : 'hover:bg-accent/50'"
+            @click="selectChat(chat.ID)"
+          >
+            <span class="truncate">{{ chat.Name }}</span>
+            <button
+              type="button"
+              class="ml-1 hidden shrink-0 text-muted-foreground hover:text-destructive group-hover:block"
+              title="Delete chat"
+              @click.stop="deleteChat(chat.ID)"
+            >
+              ×
+            </button>
+          </div>
+          <p v-if="chats.length === 0" class="px-2 py-1 text-xs text-muted-foreground">No chats yet</p>
+        </div>
+      </aside>
 
-      <section class="min-h-0 flex-1 overflow-y-auto rounded-md border bg-card p-4">
-        <pre class="whitespace-pre-wrap text-sm">{{ output || '— output appears here —' }}</pre>
-      </section>
+      <!-- Main -->
+      <main class="flex min-w-0 flex-1 flex-col gap-3 p-4">
+        <section class="flex items-center gap-2">
+          <input
+            v-model="modelPath"
+            type="text"
+            placeholder="/path/to/model.gguf"
+            class="h-8 flex-1 rounded-md border bg-card px-3 text-xs outline-none focus:ring-2 focus:ring-ring"
+          />
+          <button
+            type="button"
+            class="h-8 rounded-md bg-primary px-3 text-xs text-primary-foreground hover:opacity-90"
+            @click="loadModel"
+          >
+            Load model
+          </button>
+          <span class="text-xs text-muted-foreground">{{ modelStatus }}</span>
+        </section>
 
-      <section class="flex flex-col gap-2">
-        <textarea
-          v-model="prompt"
-          rows="3"
-          class="w-full rounded-md border bg-card p-3 text-sm outline-none focus:ring-2 focus:ring-ring"
-        ></textarea>
-        <button
-          type="button"
-          class="h-9 self-end rounded-md bg-primary px-4 text-sm text-primary-foreground hover:opacity-90 disabled:opacity-50"
-          :disabled="generating"
-          @click="generate"
-        >
-          {{ generating ? 'Generating…' : 'Generate' }}
-        </button>
-      </section>
-    </main>
+        <section class="min-h-0 flex-1 space-y-3 overflow-y-auto rounded-md border bg-card p-4">
+          <p v-if="messages.length === 0 && !streaming" class="text-sm text-muted-foreground">
+            Select a chat and send a message to start.
+          </p>
+          <div
+            v-for="m in messages"
+            :key="m.ID"
+            class="flex"
+            :class="m.Role === 'user' ? 'justify-end' : 'justify-start'"
+          >
+            <div
+              class="max-w-[80%] whitespace-pre-wrap rounded-lg px-3 py-2 text-sm"
+              :class="m.Role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-secondary text-secondary-foreground'"
+            >
+              {{ m.Content }}
+            </div>
+          </div>
+          <div v-if="streaming" class="flex justify-start">
+            <div class="max-w-[80%] whitespace-pre-wrap rounded-lg bg-secondary px-3 py-2 text-sm text-secondary-foreground">
+              {{ streaming }}<span class="animate-pulse">▍</span>
+            </div>
+          </div>
+        </section>
+
+        <p v-if="error" class="text-xs text-destructive">{{ error }}</p>
+
+        <section class="flex items-end gap-2">
+          <textarea
+            v-model="input"
+            rows="2"
+            placeholder="Type a message…"
+            class="min-h-10 flex-1 resize-none rounded-md border bg-card p-2 text-sm outline-none focus:ring-2 focus:ring-ring"
+            @keydown.enter.exact.prevent="send"
+          ></textarea>
+          <button
+            type="button"
+            class="h-9 rounded-md bg-primary px-4 text-sm text-primary-foreground hover:opacity-90 disabled:opacity-50"
+            :disabled="generating || !input.trim()"
+            @click="send"
+          >
+            {{ generating ? '…' : 'Send' }}
+          </button>
+        </section>
+      </main>
+    </div>
   </div>
 </template>

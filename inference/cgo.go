@@ -180,6 +180,23 @@ static int32_t poc_token_to_piece(poc_handle * h, llama_token id, char * buf, in
 static bool poc_is_eog(poc_handle * h, llama_token id) {
     return llama_vocab_is_eog(h->vocab, id);
 }
+
+// poc_apply_template formats chat messages with the model's built-in chat
+// template (from GGUF metadata). Returns the formatted length, or a negative
+// value on error. If the return value >= buflen, the buffer was too small
+// and the caller must retry with a larger buffer.
+static int32_t poc_apply_template(poc_handle * h, const char ** roles, const char ** contents, int32_t n, bool add_ass, char * buf, int32_t buflen) {
+    (void) h;
+    struct llama_chat_message * msgs = calloc((size_t) n, sizeof(struct llama_chat_message));
+    if (msgs == NULL) return -1;
+    for (int32_t i = 0; i < n; i++) {
+        msgs[i].role = roles[i];
+        msgs[i].content = contents[i];
+    }
+    int32_t rc = llama_chat_apply_template(NULL, msgs, (size_t) n, add_ass, buf, buflen);
+    free(msgs);
+    return rc;
+}
 */
 import "C"
 
@@ -295,4 +312,50 @@ func pocTokenToPiece(h *pocHandle, id C.llama_token) (string, error) {
 
 func pocIsEOG(h *pocHandle, id C.llama_token) bool {
 	return bool(C.poc_is_eog((*C.poc_handle)(h), id))
+}
+
+// ChatMessage is a single role/content pair for chat template application.
+type ChatMessage struct {
+	Role    string
+	Content string
+}
+
+// pocApplyTemplate formats messages with the model's built-in chat template,
+// retrying with a larger buffer when the first attempt is too small.
+func pocApplyTemplate(h *pocHandle, msgs []ChatMessage, addAssistant bool) (string, error) {
+	n := len(msgs)
+	if n == 0 {
+		return "", errors.New("no messages to apply template to")
+	}
+	roles := make([]*C.char, n)
+	contents := make([]*C.char, n)
+	for i, m := range msgs {
+		roles[i] = C.CString(m.Role)
+		contents[i] = C.CString(m.Content)
+	}
+	defer func() {
+		for i := 0; i < n; i++ {
+			C.free(unsafe.Pointer(roles[i]))
+			C.free(unsafe.Pointer(contents[i]))
+		}
+	}()
+
+	buflen := C.int32_t(8192)
+	for {
+		buf := make([]C.char, int(buflen))
+		rc := C.poc_apply_template(
+			(*C.poc_handle)(h),
+			&roles[0], &contents[0],
+			C.int32_t(n),
+			C.bool(addAssistant),
+			&buf[0], buflen,
+		)
+		if rc < 0 {
+			return "", errors.New("llama_chat_apply_template failed (unsupported template?)")
+		}
+		if rc < buflen {
+			return C.GoStringN(&buf[0], rc), nil
+		}
+		buflen = rc + 1
+	}
 }

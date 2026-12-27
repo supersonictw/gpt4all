@@ -101,6 +101,18 @@ func (m *Model) Complete(prompt string, params SamplerParams, onToken func(piece
 	return nil
 }
 
+// ApplyChatTemplate formats messages with the model's built-in chat template
+// (from GGUF metadata). addAssistant appends the assistant turn start tokens.
+// Note: llama.cpp supports a pre-defined list of templates, not arbitrary jinja.
+func (m *Model) ApplyChatTemplate(msgs []ChatMessage, addAssistant bool) (string, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.closed {
+		return "", errors.New("model is closed")
+	}
+	return pocApplyTemplate(m.h, msgs, addAssistant)
+}
+
 // Close releases all llama.cpp resources held by the model.
 func (m *Model) Close() {
 	m.mu.Lock()

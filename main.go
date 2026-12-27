@@ -5,6 +5,8 @@ import (
 	"log"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
+
+	"github.com/supersonictw/gpt4all-wails/store"
 )
 
 // Wails uses Go's `embed` package to embed the frontend files into the binary.
@@ -24,13 +26,22 @@ func init() {
 }
 
 func main() {
-	inferenceSvc := &InferenceService{}
+	dataDir, err := store.DefaultDir()
+	if err != nil {
+		log.Fatalf("resolve data dir: %v", err)
+	}
+	st, err := store.Open(dataDir)
+	if err != nil {
+		log.Fatalf("open store: %v", err)
+	}
+
+	chatSvc := &ChatService{store: st}
 
 	app := application.New(application.Options{
 		Name:        "gpt4all-wails",
 		Description: "GPT4All desktop chat app rewritten with Wails 3 (Go + Vue3)",
 		Services: []application.Service{
-			application.NewService(inferenceSvc),
+			application.NewService(chatSvc),
 		},
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),
@@ -41,14 +52,19 @@ func main() {
 	})
 
 	// The service emits streaming tokens through the app's event bus.
-	inferenceSvc.app = app
+	chatSvc.events = app.Event
+
+	app.OnShutdown(func() {
+		chatSvc.Close()
+		st.Close()
+	})
 
 	app.Window.NewWithOptions(application.WebviewWindowOptions{
-		Title:             "GPT4All Wails",
-		Width:             1000,
-		Height:            618,
-		BackgroundColour:  application.NewRGB(6, 7, 15),
-		URL:               "/",
+		Title:            "GPT4All Wails",
+		Width:            1000,
+		Height:           618,
+		BackgroundColour: application.NewRGB(6, 7, 15),
+		URL:              "/",
 		Mac: application.MacWindow{
 			InvisibleTitleBarHeight: 50,
 			Backdrop:                application.MacBackdropTranslucent,
