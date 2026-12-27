@@ -1,136 +1,149 @@
-<h1 align="center">GPT4All</h1>
+<h1 align="center">GPT4All Wails</h1>
 
 <p align="center">
-  Now with support for DeepSeek R1 Distillations
+  Local LLM chat, rewritten with Wails 3
 </p>
 
 <p align="center">
-  <a href="https://www.nomic.ai/gpt4all">Website</a> &bull; <a href="https://docs.gpt4all.io">Documentation</a> &bull; <a href="https://discord.gg/mGZE39AS3e">Discord</a> &bull; <a href="https://www.youtube.com/watch?v=gQcZDXRVJok">YouTube Tutorial</a>
+  <a href="https://github.com/supersonictw/gpt4all">Repository</a> &bull; <a href="#build-from-source">Build from Source</a> &bull; <a href="#features">Features</a> &bull; <a href="#known-limitations">Known Limitations</a>
 </p>
 
 <p align="center">
-  GPT4All runs large language models (LLMs) privately on everyday desktops & laptops.
+  GPT4All Wails runs large language models (LLMs) privately on everyday desktops & laptops.
 </p>
 <p align="center">
-  No API calls or GPUs required - you can just download the application and <a href="https://docs.gpt4all.io/gpt4all_desktop/quickstart.html#quickstart">get started</a>.
-</p>
-
-<p align="center">
-  Read about what's new in <a href="https://www.nomic.ai/blog/tag/gpt4all">our blog</a>.
-</p>
-<p align="center">
-  <a href="https://nomic.ai/gpt4all/#newsletter-form">Subscribe to the newsletter</a>
-</p>
-
-https://github.com/nomic-ai/gpt4all/assets/70534565/513a0f15-4964-4109-89e4-4f9a9011f311
-
-<p align="center">
-GPT4All is made possible by our compute partner <a href="https://www.paperspace.com/">Paperspace</a>.
+  No API calls or GPUs required - a Go backend binds <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> via cgo as the inference core, with a Vue 3 + TypeScript + Vite + Tailwind CSS v4 frontend.
 </p>
 
 ## Download Links
 
+Installers are produced locally with `wails3 package` and will be published as [GitHub Release assets](https://github.com/supersonictw/gpt4all/releases):
+
 <p>
-  &mdash; <a href="https://gpt4all.io/installers/gpt4all-installer-win64.exe">
-    <img src="gpt4all-bindings/python/docs/assets/windows.png" style="height: 1em; width: auto" /> Windows Installer
-  </a> &mdash;
+  &mdash; <a href="https://github.com/supersonictw/gpt4all/releases">Linux: AppImage / deb / rpm / Arch pkg.tar.zst</a> &mdash;
 </p>
 <p>
-  &mdash; <a href="https://gpt4all.io/installers/gpt4all-installer-win64-arm.exe">
-    <img src="gpt4all-bindings/python/docs/assets/windows.png" style="height: 1em; width: auto" /> Windows ARM Installer
-  </a> &mdash;
-</p>
-<p>
-  &mdash; <a href="https://gpt4all.io/installers/gpt4all-installer-darwin.dmg">
-    <img src="gpt4all-bindings/python/docs/assets/mac.png" style="height: 1em; width: auto" /> macOS Installer
-  </a> &mdash;
-</p>
-<p>
-  &mdash; <a href="https://gpt4all.io/installers/gpt4all-installer-linux.run">
-    <img src="gpt4all-bindings/python/docs/assets/ubuntu.svg" style="height: 1em; width: auto" /> Ubuntu Installer
-  </a> &mdash;
-</p>
-<p>
-  The Windows and Linux builds require Intel Core i3 2nd Gen / AMD Bulldozer, or better.
-</p>
-<p>
-  The Windows ARM build supports Qualcomm Snapdragon and Microsoft SQ1/SQ2 processors.
-</p>
-<p>
-  The Linux build is x86-64 only (no ARM).
-</p>
-<p>
-  The macOS build requires Monterey 12.6 or newer. Best results with Apple Silicon M-series processors.
+  &mdash; Windows / macOS: cross-platform packaging is configured, installers not yet tested &mdash;
 </p>
 
-See the full [System Requirements](gpt4all-chat/system_requirements.md) for more details.
-
-<br/>
-<br/>
 <p>
-  <a href='https://flathub.org/apps/io.gpt4all.gpt4all'>
-    <img style="height: 2em; width: auto" alt='Get it on Flathub' src='https://flathub.org/api/badge'><br/>
-    Flathub (community maintained)
-  </a>
+  The Linux builds require gtk4 and webkitgtk-6.0 at runtime. The verified Linux build is x86-64 only (no ARM).
 </p>
 
-## Install GPT4All Python
+## Build from Source
 
-`gpt4all` gives you access to LLMs with our Python client around [`llama.cpp`](https://github.com/ggerganov/llama.cpp) implementations. 
+### Prerequisites
 
-Nomic contributes to open source software like [`llama.cpp`](https://github.com/ggerganov/llama.cpp) to make LLMs accessible and efficient **for all**.
+- Go 1.26+
+- Node.js 24+
+- wails3 CLI (v3.1.0+)
+- CMake 3.31+ (for the llama.cpp static build)
+- Linux: gtk4 and webkitgtk-6.0 development packages
 
 ```bash
-pip install gpt4all
+git clone https://github.com/supersonictw/gpt4all.git
+cd gpt4all
+git checkout wails3-rewrite
+git submodule update --init --recursive
+./scripts/build-llama.sh   # build the llama.cpp static libraries (prerequisite for the cgo inference bridge)
+wails3 dev                 # development mode (hot reload)
+wails3 build               # build, produces bin/gpt4all-wails
+wails3 package             # produce installers in bin/ (Linux: AppImage / deb / rpm / pkg.tar.zst)
 ```
 
-```python
-from gpt4all import GPT4All
-model = GPT4All("Meta-Llama-3-8B-Instruct.Q4_0.gguf") # downloads / loads a 4.66GB LLM
-with model.chat_session():
-    print(model.generate("How can I run LLMs efficiently on my laptop?", max_tokens=1024))
+CLI inference verification without the GUI:
+
+```bash
+go run ./cmd/poc -model /path/to/model.gguf -prompt "Hello" -n 64
 ```
 
+## Features
 
-## Integrations
-
-:parrot::link: [Langchain](https://python.langchain.com/v0.2/docs/integrations/providers/gpt4all/)
-:card_file_box: [Weaviate Vector Database](https://github.com/weaviate/weaviate) - [module docs](https://weaviate.io/developers/weaviate/modules/retriever-vectorizer-modules/text2vec-gpt4all)
-:telescope: [OpenLIT (OTel-native Monitoring)](https://github.com/openlit/openlit) - [Docs](https://docs.openlit.io/latest/integrations/gpt4all)
+- **Inference**: GGUF models load through the cgo bridge; conversations are formatted with the model's built-in chat template; tokens stream to the frontend
+- **Core chat**: multi-chat management, message persistence in SQLite (survives restarts)
+- **Model management**: gpt4all catalog browsing (models3.json), streaming downloads with sha256/md5 verification + progress events, delete, load
+- **LocalDocs RAG**: txt/md/docx/pdf parsing, chunking, embedding (llama.cpp mean pooling), vector retrieval, source citation
+- **Tool calling**: built-in tools (get_current_time, word_count) invoked as `<tool_call>` JSON and executed in a loop
+- **Server mode**: OpenAI-compatible API (GET /v1/models, POST /v1/chat/completions, POST /v1/completions), listening on 127.0.0.1 only (default port 8080)
+- **Settings / i18n / themes**: settings persist in SQLite; English / Traditional Chinese switching; light / dark / system themes
 
 ## Release History
-- **July 2nd, 2024**: V3.0.0 Release
-    - Fresh redesign of the chat application UI
-    - Improved user workflow for LocalDocs
-    - Expanded access to more model architectures
-- **October 19th, 2023**: GGUF Support Launches with Support for:
-    - Mistral 7b base model, an updated model gallery on our website, several new local code models including Rift Coder v1.5
-    - [Nomic Vulkan](https://blog.nomic.ai/posts/gpt4all-gpu-inference-with-vulkan) support for Q4\_0 and Q4\_1 quantizations in GGUF.
-    - Offline build support for running old versions of the GPT4All Local LLM Chat Client.
-- **September 18th, 2023**: [Nomic Vulkan](https://blog.nomic.ai/posts/gpt4all-gpu-inference-with-vulkan) launches supporting local LLM inference on NVIDIA and AMD GPUs.
-- **July 2023**: Stable support for LocalDocs, a feature that allows you to privately and locally chat with your data.
-- **June 28th, 2023**: [Docker-based API server] launches allowing inference of local LLMs from an OpenAI-compatible HTTP endpoint.
 
-[Docker-based API server]: https://github.com/nomic-ai/gpt4all/tree/cef74c2be20f5b697055d5b8b506861c7b997fab/gpt4all-api
+- **Phase 5**: settings, i18n (en/zh-TW), themes, cross-platform packaging
+- **Phase 4**: tool calling and OpenAI-compatible server
+- **Phase 3**: LocalDocs RAG with source citation
+- **Phase 2**: model catalog, download with hash verification
+- **Phase 1**: core chat with SQLite persistence
+- **Phase 0**: cgo inference bridge PoC (measured 56 tok/s on SmolLM2-135M)
+- **Skeleton**: Wails 3 + Vue 3 + Tailwind CSS v4 project scaffold
+
+## System Architecture
+
+```
+gpt4all-wails/
+├── main.go              # Wails application entry point (window, service registration, events)
+├── chat_service.go      # ChatService: chat management, message persistence, token streaming events
+├── store/               # SQLite persistence (chats / messages / collections / documents / chunks / settings)
+├── inference/           # cgo inference bridge (llama.cpp extended batch API)
+├── cmd/poc/             # CLI inference verification tool (no GUI)
+├── third_party/
+│   └── llama.cpp/       # git submodule (inference core, MIT)
+├── scripts/
+│   └── build-llama.sh   # llama.cpp static library build script
+├── models/              # model catalog (models3.json) + download (hash verification)
+├── model_service.go     # ModelService: catalog / download / delete / installed list
+├── localdocs_service.go # LocalDocsService: document indexing / vector retrieval
+├── docparse/            # document parsing (txt/md/docx/pdf)
+├── rag/                 # chunking, cosine similarity, RAG prompt assembly
+├── tools/               # tool calling (registry, parser, loop)
+├── server_service.go    # ServerService: OpenAI-compatible HTTP API
+├── settings_service.go  # SettingsService: persisted preferences
+├── frontend/            # Vue 3 + TS + Vite + Tailwind v4 frontend
+│   ├── src/
+│   │   ├── App.vue      # main view (tabs, theme + language toggles)
+│   │   ├── components/  # Models / Docs / Server / Settings views
+│   │   ├── i18n/        # en + zh-TW dictionaries
+│   │   ├── composables/ # useTheme (light/dark/system)
+│   │   └── index.css    # Tailwind v4 theme tokens (CSS variables + @theme inline)
+│   ├── bindings/        # TS bindings auto-generated by wails3
+│   └── dist/            # frontend build output (embedded into the binary)
+├── build/               # Wails build configuration
+└── bin/                 # compiled output (gitignored)
+```
+
+## Configuration
+
+**Data directory**
+
+- `GPT4ALL_WAILS_DATA_DIR` — override the data directory (default `$XDG_DATA_HOME/gpt4all-wails`, or `~/.local/share/gpt4all-wails` when unset); the SQLite database `gpt4all-wails.db` and downloaded models under `models/` live there
+
+**Development**
+
+- `WAILS_VITE_PORT` — dev server listen port (default `9245`)
+
+**Testing**
+
+- `GPT4ALL_WAILS_TEST_MODEL` — path to a GGUF model; the inference / chat / LocalDocs / server test suites skip unless this is set
+
+**Settings (persisted in SQLite, editable in the Settings view)**
+
+- `chatModelPath` / `embeddingModelPath` — model files used for chat and embeddings
+- `serverPort` — OpenAI-compatible server port (default `8080`)
+- `maxTokens` — default completion length (default `256`)
+
+## Known Limitations
+
+- Chat templates are limited to llama.cpp's built-in template list (not arbitrary jinja)
+- Tool calling depends on the model's ability to follow the output format; small models may be unstable
+- Not yet implemented: code interpreter (sandboxed code execution), xlsx parsing, full Discover sorting UI, Windows/macOS installer testing
 
 ## Contributing
-GPT4All welcomes contributions, involvement, and discussion from the open source community!
-Please see CONTRIBUTING.md and follow the issues, bug reports, and PR markdown templates.
 
-Check project discord, with project owners, or through existing issues/PRs to avoid duplicate work.
-Please make sure to tag all of the above with relevant project identifiers or your contribution could potentially get lost.
-Example tags: `backend`, `bindings`, `python-bindings`, `documentation`, etc.
+GPT4All Wails welcomes contributions, involvement, and discussion from the open source community!
+Please check the existing issues and PRs to avoid duplicate work, and follow the repository's commit conventions.
 
-## Citation
+## License
 
-If you utilize this repository, models or data in a downstream project, please consider citing it with:
-```
-@misc{gpt4all,
-  author = {Yuvanesh Anand and Zach Nussbaum and Brandon Duderstadt and Benjamin Schmidt and Andriy Mulyar},
-  title = {GPT4All: Training an Assistant-style Chatbot with Large Scale Data Distillation from GPT-3.5-Turbo},
-  year = {2023},
-  publisher = {GitHub},
-  journal = {GitHub repository},
-  howpublished = {\url{https://github.com/nomic-ai/gpt4all}},
-}
-```
+MIT. This project is a rewrite of [gpt4all](https://github.com/nomic-ai/gpt4all) (MIT License); the inference core binds [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT License). The copyright and license notices of each project must be retained when those components are used.
+
+> (c) Star Inc.

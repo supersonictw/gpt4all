@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=gpt4all-wails
+Exec=gpt4all-wails
+Icon=gpt4all-wails
+Categories=Development;
+Terminal=false
+Keywords=wails
+Version=1.0
+StartupNotify=false

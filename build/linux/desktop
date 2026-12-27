@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Name=GPT4All Wails
+Comment=GPT4All desktop chat app rewritten with Wails 3
+# The Exec line includes %u to pass the URL to the application
+Exec=/usr/local/bin/gpt4all-wails %u
+Terminal=false
+Type=Application
+Icon=gpt4all-wails
+Categories=Utility;
+StartupWMClass=gpt4all-wails
+
+ 

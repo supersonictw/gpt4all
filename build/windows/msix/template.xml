@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MsixPackagingToolTemplate
+    xmlns="http://schemas.microsoft.com/msix/packaging/msixpackagingtool/template/2022">
+    <Settings
+        AllowTelemetry="false"
+        ApplyACLsToPackageFiles="true"
+        GenerateCommandLineFile="true"
+        AllowPromptForPassword="false">
+    </Settings>
+    <Installer
+        Path="gpt4all-wails"
+        Arguments=""
+        InstallLocation="C:\Program Files\Star Inc.\GPT4All Wails">
+    </Installer>
+    <PackageInformation
+        PackageName="GPT4All Wails"
+        PackageDisplayName="GPT4All Wails"
+        PublisherName="CN=Star Inc."
+        PublisherDisplayName="Star Inc."
+        Version="0.1.0.0"
+        PackageDescription="GPT4All desktop chat app rewritten with Wails 3">
+        <Capabilities>
+            <Capability Name="runFullTrust" />
+            
+        </Capabilities>
+        <Applications>
+            <Application
+                Id="inc.star.gpt4allwails"
+                Description="GPT4All desktop chat app rewritten with Wails 3"
+                DisplayName="GPT4All Wails"
+                ExecutableName="gpt4all-wails"
+                EntryPoint="Windows.FullTrustApplication">
+                
+            </Application>
+        </Applications>
+        <Resources>
+            <Resource Language="en-us" />
+        </Resources>
+        <Dependencies>
+            <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.19041.0" />
+        </Dependencies>
+        <Properties>
+            <Framework>false</Framework>
+            <DisplayName>GPT4All Wails</DisplayName>
+            <PublisherDisplayName>Star Inc.</PublisherDisplayName>
+            <Description>GPT4All desktop chat app rewritten with Wails 3</Description>
+            <Logo>Assets\AppIcon.png</Logo>
+        </Properties>
+    </PackageInformation>
+    <SaveLocation PackagePath="gpt4all-wails.msix" />
+    <PackageIntegrity>
+        <CertificatePath></CertificatePath>
+    </PackageIntegrity>
+</MsixPackagingToolTemplate>
