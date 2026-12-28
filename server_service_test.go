@@ -10,15 +10,15 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/supersonictw/gpt4all-wails/store"
+	"github.com/supersonictw/gpt4all-chat/store"
 )
 
 // TestServerEndToEnd is the Phase 4 acceptance gate: the OpenAI-compatible
-// endpoint responds to requests. Requires GPT4ALL_WAILS_TEST_MODEL.
+// endpoint responds to requests. Requires GPT4ALL_CHAT_TEST_MODEL.
 func TestServerEndToEnd(t *testing.T) {
-	modelPath := os.Getenv("GPT4ALL_WAILS_TEST_MODEL")
+	modelPath := os.Getenv("GPT4ALL_CHAT_TEST_MODEL")
 	if modelPath == "" {
-		t.Skip("set GPT4ALL_WAILS_TEST_MODEL to a GGUF model path")
+		t.Skip("set GPT4ALL_CHAT_TEST_MODEL to a GGUF model path")
 	}
 
 	st, err := store.Open(filepath.Join(t.TempDir(), "data"))

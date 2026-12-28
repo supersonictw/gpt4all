@@ -3,7 +3,7 @@
 #
 # The lines below are called `modelines`. See `:help modeline`
 
-name: "gpt4all-wails"
+name: "gpt4all-chat"
 arch: ${GOARCH}
 platform: "linux"
 version: "0.1.0"
@@ -17,12 +17,12 @@ license: "MIT"
 release: "1"
 
 contents:
-  - src: "./bin/gpt4all-wails"
-    dst: "/usr/local/bin/gpt4all-wails"
+  - src: "./bin/gpt4all-chat"
+    dst: "/usr/local/bin/gpt4all-chat"
   - src: "./build/appicon.png"
-    dst: "/usr/share/icons/hicolor/128x128/apps/gpt4all-wails.png"
-  - src: "./build/linux/gpt4all-wails.desktop"
-    dst: "/usr/share/applications/gpt4all-wails.desktop"
+    dst: "/usr/share/icons/hicolor/128x128/apps/gpt4all-chat.png"
+  - src: "./build/linux/gpt4all-chat.desktop"
+    dst: "/usr/share/applications/gpt4all-chat.desktop"
 
 # Default dependencies for the GTK4 + WebKitGTK 6.0 stack (Ubuntu 24.04+ / Debian 13+)
 depends:

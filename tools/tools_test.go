@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/supersonictw/gpt4all-wails/inference"
+	"github.com/supersonictw/gpt4all-chat/inference"
 )
 
 func TestParseCall(t *testing.T) {

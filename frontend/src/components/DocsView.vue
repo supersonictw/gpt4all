@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 import { Events } from '@wailsio/runtime'
-import * as LocalDocsService from '../../bindings/github.com/supersonictw/gpt4all-wails/localdocsservice'
-import type { Collection, Document } from '../../bindings/github.com/supersonictw/gpt4all-wails/store/models'
-import type { IndexProgress } from '../../bindings/github.com/supersonictw/gpt4all-wails/models'
+import * as LocalDocsService from '../../bindings/github.com/supersonictw/gpt4all-chat/localdocsservice'
+import type { Collection, Document } from '../../bindings/github.com/supersonictw/gpt4all-chat/store/models'
+import type { IndexProgress } from '../../bindings/github.com/supersonictw/gpt4all-chat/models'
 
 const collections = ref<Collection[]>([])
 const activeCollectionID = ref<number | null>(null)

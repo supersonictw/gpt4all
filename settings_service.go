@@ -3,7 +3,7 @@ package main
 import (
 	"strconv"
 
-	"github.com/supersonictw/gpt4all-wails/store"
+	"github.com/supersonictw/gpt4all-chat/store"
 )
 
 // Settings are the persisted application preferences.

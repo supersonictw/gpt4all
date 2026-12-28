@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/supersonictw/gpt4all-wails/store"
+	"github.com/supersonictw/gpt4all-chat/store"
 )
 
 const ragTestDoc = `The ZX-9000 flux capacitor requires unobtainium coolant to operate safely.
@@ -18,11 +18,11 @@ Regular capacitors overheat within minutes; the ZX-9000 runs for years.`
 
 // TestLocalDocsRAGEndToEnd is the Phase 3 acceptance gate: index a local
 // document, ask a question about it, and verify the answer cites sources.
-// Requires GPT4ALL_WAILS_TEST_MODEL (used as both chat and embedding model).
+// Requires GPT4ALL_CHAT_TEST_MODEL (used as both chat and embedding model).
 func TestLocalDocsRAGEndToEnd(t *testing.T) {
-	modelPath := os.Getenv("GPT4ALL_WAILS_TEST_MODEL")
+	modelPath := os.Getenv("GPT4ALL_CHAT_TEST_MODEL")
 	if modelPath == "" {
-		t.Skip("set GPT4ALL_WAILS_TEST_MODEL to a GGUF model path")
+		t.Skip("set GPT4ALL_CHAT_TEST_MODEL to a GGUF model path")
 	}
 
 	dir := t.TempDir()

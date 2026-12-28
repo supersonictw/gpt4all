@@ -1,4 +1,4 @@
-module github.com/supersonictw/gpt4all-wails
+module github.com/supersonictw/gpt4all-chat
 
 go 1.26.0
 

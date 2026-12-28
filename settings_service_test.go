@@ -4,7 +4,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/supersonictw/gpt4all-wails/store"
+	"github.com/supersonictw/gpt4all-chat/store"
 )
 
 func TestSettingsServiceRoundTrip(t *testing.T) {

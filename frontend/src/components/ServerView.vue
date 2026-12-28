@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import * as ServerService from '../../bindings/github.com/supersonictw/gpt4all-wails/serverservice'
+import * as ServerService from '../../bindings/github.com/supersonictw/gpt4all-chat/serverservice'
 
 const port = ref(8080)
 const status = ref('stopped')

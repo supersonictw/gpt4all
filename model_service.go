@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"sync"
 
-	"github.com/supersonictw/gpt4all-wails/models"
+	"github.com/supersonictw/gpt4all-chat/models"
 )
 
 // ModelService exposes the model catalog, downloads, and local model

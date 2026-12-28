@@ -11,9 +11,9 @@ import (
 // TestChatTemplate verifies the model's built-in chat template formats a
 // conversation into a prompt ending with the assistant turn start.
 func TestChatTemplate(t *testing.T) {
-	modelPath := os.Getenv("GPT4ALL_WAILS_TEST_MODEL")
+	modelPath := os.Getenv("GPT4ALL_CHAT_TEST_MODEL")
 	if modelPath == "" {
-		t.Skip("set GPT4ALL_WAILS_TEST_MODEL to a GGUF model path")
+		t.Skip("set GPT4ALL_CHAT_TEST_MODEL to a GGUF model path")
 	}
 
 	m, err := LoadModel(modelPath, 2048, 512)
@@ -38,11 +38,11 @@ func TestChatTemplate(t *testing.T) {
 }
 
 // TestComplete is the Phase 0 acceptance gate: load a GGUF model and generate
-// tokens through the cgo bridge. Set GPT4ALL_WAILS_TEST_MODEL to a GGUF path.
+// tokens through the cgo bridge. Set GPT4ALL_CHAT_TEST_MODEL to a GGUF path.
 func TestComplete(t *testing.T) {
-	modelPath := os.Getenv("GPT4ALL_WAILS_TEST_MODEL")
+	modelPath := os.Getenv("GPT4ALL_CHAT_TEST_MODEL")
 	if modelPath == "" {
-		t.Skip("set GPT4ALL_WAILS_TEST_MODEL to a GGUF model path")
+		t.Skip("set GPT4ALL_CHAT_TEST_MODEL to a GGUF model path")
 	}
 
 	m, err := LoadModel(modelPath, 2048, 512)
@@ -73,9 +73,9 @@ func TestComplete(t *testing.T) {
 
 // TestEmbed verifies mean-pooled embedding generation.
 func TestEmbed(t *testing.T) {
-	modelPath := os.Getenv("GPT4ALL_WAILS_TEST_MODEL")
+	modelPath := os.Getenv("GPT4ALL_CHAT_TEST_MODEL")
 	if modelPath == "" {
-		t.Skip("set GPT4ALL_WAILS_TEST_MODEL to a GGUF model path")
+		t.Skip("set GPT4ALL_CHAT_TEST_MODEL to a GGUF model path")
 	}
 
 	m, err := LoadEmbeddingModel(modelPath, 2048, 512)

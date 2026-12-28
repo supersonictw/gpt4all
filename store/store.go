@@ -39,7 +39,7 @@ type Store struct {
 
 // DefaultDir returns the default data directory for the application.
 func DefaultDir() (string, error) {
-	if dir := os.Getenv("GPT4ALL_WAILS_DATA_DIR"); dir != "" {
+	if dir := os.Getenv("GPT4ALL_CHAT_DATA_DIR"); dir != "" {
 		return dir, nil
 	}
 	dataHome := os.Getenv("XDG_DATA_HOME")
@@ -50,16 +50,16 @@ func DefaultDir() (string, error) {
 		}
 		dataHome = filepath.Join(home, ".local", "share")
 	}
-	return filepath.Join(dataHome, "gpt4all-wails"), nil
+	return filepath.Join(dataHome, "gpt4all-chat"), nil
 }
 
-// Open opens (creating if necessary) the database at dir/gpt4all-wails.db
+// Open opens (creating if necessary) the database at dir/gpt4all-chat.db
 // and applies the schema.
 func Open(dir string) (*Store, error) {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return nil, err
 	}
-	db, err := sql.Open("sqlite", filepath.Join(dir, "gpt4all-wails.db"))
+	db, err := sql.Open("sqlite", filepath.Join(dir, "gpt4all-chat.db"))
 	if err != nil {
 		return nil, err
 	}

@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/supersonictw/gpt4all-wails/models"
+	"github.com/supersonictw/gpt4all-chat/models"
 )
 
 // TestDownloadModelEndToEnd is the Phase 2 acceptance gate: download a model

@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/supersonictw/gpt4all-wails/inference"
+	"github.com/supersonictw/gpt4all-chat/inference"
 )
 
 // Tool is a callable capability exposed to the model.

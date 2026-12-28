@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/supersonictw/gpt4all-wails/store"
+	"github.com/supersonictw/gpt4all-chat/store"
 )
 
 // fakeSink records emitted events for assertions.
@@ -72,11 +72,11 @@ func (f *fakeSink) tokenText() string {
 
 // TestSendMessageEndToEnd is the Phase 1 acceptance gate: a full chat round
 // (create chat, send message, stream completion, persist both messages).
-// Requires GPT4ALL_WAILS_TEST_MODEL to point at a GGUF model.
+// Requires GPT4ALL_CHAT_TEST_MODEL to point at a GGUF model.
 func TestSendMessageEndToEnd(t *testing.T) {
-	modelPath := os.Getenv("GPT4ALL_WAILS_TEST_MODEL")
+	modelPath := os.Getenv("GPT4ALL_CHAT_TEST_MODEL")
 	if modelPath == "" {
-		t.Skip("set GPT4ALL_WAILS_TEST_MODEL to a GGUF model path")
+		t.Skip("set GPT4ALL_CHAT_TEST_MODEL to a GGUF model path")
 	}
 
 	st, err := store.Open(filepath.Join(t.TempDir(), "data"))

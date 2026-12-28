@@ -1,4 +1,4 @@
-<h1 align="center">GPT4All Wails</h1>
+<h1 align="center">GPT4All Chat</h1>
 
 <p align="center">
   Local LLM chat, rewritten with Wails 3
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  GPT4All Wails runs large language models (LLMs) privately on everyday desktops & laptops.
+  GPT4All Chat runs large language models (LLMs) privately on everyday desktops & laptops.
 </p>
 <p align="center">
   No API calls or GPUs required - a Go backend binds <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> via cgo as the inference core, with a Vue 3 + TypeScript + Vite + Tailwind CSS v4 frontend.
@@ -43,11 +43,10 @@ Installers are produced locally with `wails3 package` and will be published as [
 ```bash
 git clone https://github.com/supersonictw/gpt4all.git
 cd gpt4all
-git checkout wails3-rewrite
 git submodule update --init --recursive
 ./scripts/build-llama.sh   # build the llama.cpp static libraries (prerequisite for the cgo inference bridge)
 wails3 dev                 # development mode (hot reload)
-wails3 build               # build, produces bin/gpt4all-wails
+wails3 build               # build, produces bin/gpt4all-chat
 wails3 package             # produce installers in bin/ (Linux: AppImage / deb / rpm / pkg.tar.zst)
 ```
 
@@ -80,7 +79,7 @@ go run ./cmd/poc -model /path/to/model.gguf -prompt "Hello" -n 64
 ## System Architecture
 
 ```
-gpt4all-wails/
+gpt4all-chat/
 ├── main.go              # Wails application entry point (window, service registration, events)
 ├── chat_service.go      # ChatService: chat management, message persistence, token streaming events
 ├── store/               # SQLite persistence (chats / messages / collections / documents / chunks / settings)
@@ -115,7 +114,7 @@ gpt4all-wails/
 
 **Data directory**
 
-- `GPT4ALL_WAILS_DATA_DIR` — override the data directory (default `$XDG_DATA_HOME/gpt4all-wails`, or `~/.local/share/gpt4all-wails` when unset); the SQLite database `gpt4all-wails.db` and downloaded models under `models/` live there
+- `GPT4ALL_CHAT_DATA_DIR` — override the data directory (default `$XDG_DATA_HOME/gpt4all-chat`, or `~/.local/share/gpt4all-chat` when unset); the SQLite database `gpt4all-chat.db` and downloaded models under `models/` live there
 
 **Development**
 
@@ -123,7 +122,7 @@ gpt4all-wails/
 
 **Testing**
 
-- `GPT4ALL_WAILS_TEST_MODEL` — path to a GGUF model; the inference / chat / LocalDocs / server test suites skip unless this is set
+- `GPT4ALL_CHAT_TEST_MODEL` — path to a GGUF model; the inference / chat / LocalDocs / server test suites skip unless this is set
 
 **Settings (persisted in SQLite, editable in the Settings view)**
 
@@ -139,7 +138,7 @@ gpt4all-wails/
 
 ## Contributing
 
-GPT4All Wails welcomes contributions, involvement, and discussion from the open source community!
+GPT4All Chat welcomes contributions, involvement, and discussion from the open source community!
 Please check the existing issues and PRs to avoid duplicate work, and follow the repository's commit conventions.
 
 ## License

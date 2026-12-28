@@ -13,7 +13,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/supersonictw/gpt4all-wails/inference"
+	"github.com/supersonictw/gpt4all-chat/inference"
 )
 
 func main() {

@@ -4,11 +4,11 @@ import { ref } from 'vue'
 
 export type Locale = 'en' | 'zh-TW'
 
-const STORAGE_KEY = 'gpt4all-wails-locale'
+const STORAGE_KEY = 'gpt4all-chat-locale'
 
 const messages: Record<Locale, Record<string, string>> = {
   en: {
-    'app.title': 'GPT4All Wails',
+    'app.title': 'GPT4All Chat',
     'tabs.chat': 'chat',
     'tabs.models': 'models',
     'tabs.docs': 'docs',
@@ -79,7 +79,7 @@ const messages: Record<Locale, Record<string, string>> = {
     'common.error': 'Error',
   },
   'zh-TW': {
-    'app.title': 'GPT4All Wails',
+    'app.title': 'GPT4All Chat',
     'tabs.chat': '聊天',
     'tabs.models': '模型',
     'tabs.docs': '文件',

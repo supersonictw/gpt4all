@@ -6,8 +6,8 @@ import (
 
 	"github.com/wailsapp/wails/v3/pkg/application"
 
-	"github.com/supersonictw/gpt4all-wails/models"
-	"github.com/supersonictw/gpt4all-wails/store"
+	"github.com/supersonictw/gpt4all-chat/models"
+	"github.com/supersonictw/gpt4all-chat/store"
 )
 
 // Wails uses Go's `embed` package to embed the frontend files into the binary.
@@ -51,7 +51,7 @@ func main() {
 	settingsSvc := NewSettingsService(st)
 
 	app := application.New(application.Options{
-		Name:        "gpt4all-wails",
+		Name:        "gpt4all-chat",
 		Description: "GPT4All desktop chat app rewritten with Wails 3 (Go + Vue3)",
 		Services: []application.Service{
 			application.NewService(chatSvc),
@@ -81,7 +81,7 @@ func main() {
 	})
 
 	app.Window.NewWithOptions(application.WebviewWindowOptions{
-		Title:            "GPT4All Wails",
+		Title:            "GPT4All Chat",
 		Width:            1000,
 		Height:           618,
 		BackgroundColour: application.NewRGB(6, 7, 15),

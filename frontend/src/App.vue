@@ -2,20 +2,20 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 import { Events } from '@wailsio/runtime'
 import { useTheme, type Theme } from './composables/useTheme'
-import * as ChatService from '../bindings/github.com/supersonictw/gpt4all-wails/chatservice'
+import * as ChatService from '../bindings/github.com/supersonictw/gpt4all-chat/chatservice'
 import ModelsView from './components/ModelsView.vue'
 import DocsView from './components/DocsView.vue'
 import ServerView from './components/ServerView.vue'
 import SettingsView from './components/SettingsView.vue'
-import * as SettingsService from '../bindings/github.com/supersonictw/gpt4all-wails/settingsservice'
+import * as SettingsService from '../bindings/github.com/supersonictw/gpt4all-chat/settingsservice'
 import { initI18n, useI18n, type Locale } from './i18n'
-import * as LocalDocsService from '../bindings/github.com/supersonictw/gpt4all-wails/localdocsservice'
-import type { Collection } from '../bindings/github.com/supersonictw/gpt4all-wails/store/models'
+import * as LocalDocsService from '../bindings/github.com/supersonictw/gpt4all-chat/localdocsservice'
+import type { Collection } from '../bindings/github.com/supersonictw/gpt4all-chat/store/models'
 interface RAGSourceInfo {
   document: string
   score: number
 }
-import type { Chat, Message } from '../bindings/github.com/supersonictw/gpt4all-wails/store/models'
+import type { Chat, Message } from '../bindings/github.com/supersonictw/gpt4all-chat/store/models'
 
 const { theme, setTheme, initTheme } = useTheme()
 const { t, locale, setLocale } = useI18n()
@@ -184,7 +184,7 @@ function toggleLocale() {
   <div class="flex h-full flex-col bg-background text-foreground">
     <header class="flex items-center justify-between border-b px-4 py-2">
       <div class="flex items-center gap-4">
-        <h1 class="text-base font-semibold">GPT4All Wails</h1>
+        <h1 class="text-base font-semibold">GPT4All Chat</h1>
         <nav class="flex gap-1 rounded-lg border bg-card p-1">
           <button
             v-for="v in (['chat', 'models', 'docs', 'server', 'settings'] as const)"

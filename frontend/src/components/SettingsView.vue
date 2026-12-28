@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, reactive, ref } from 'vue'
-import * as SettingsService from '../../bindings/github.com/supersonictw/gpt4all-wails/settingsservice'
+import * as SettingsService from '../../bindings/github.com/supersonictw/gpt4all-chat/settingsservice'
 import { useI18n, type Locale } from '../i18n'
 import { useTheme, type Theme } from '../composables/useTheme'
 

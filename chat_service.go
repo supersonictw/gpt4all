@@ -8,10 +8,10 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/supersonictw/gpt4all-wails/inference"
-	"github.com/supersonictw/gpt4all-wails/rag"
-	"github.com/supersonictw/gpt4all-wails/store"
-	"github.com/supersonictw/gpt4all-wails/tools"
+	"github.com/supersonictw/gpt4all-chat/inference"
+	"github.com/supersonictw/gpt4all-chat/rag"
+	"github.com/supersonictw/gpt4all-chat/store"
+	"github.com/supersonictw/gpt4all-chat/tools"
 )
 
 // eventSink abstracts the Wails event manager so tests can inject a fake.

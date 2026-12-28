@@ -8,13 +8,13 @@
         AllowPromptForPassword="false">
     </Settings>
     <Installer
-        Path="gpt4all-wails"
+        Path="gpt4all-chat"
         Arguments=""
-        InstallLocation="C:\Program Files\Star Inc.\GPT4All Wails">
+        InstallLocation="C:\Program Files\Star Inc.\GPT4All Chat">
     </Installer>
     <PackageInformation
-        PackageName="GPT4All Wails"
-        PackageDisplayName="GPT4All Wails"
+        PackageName="GPT4All Chat"
+        PackageDisplayName="GPT4All Chat"
         PublisherName="CN=Star Inc."
         PublisherDisplayName="Star Inc."
         Version="0.1.0.0"
@@ -25,10 +25,10 @@
         </Capabilities>
         <Applications>
             <Application
-                Id="inc.star.gpt4allwails"
+                Id="inc.star.gpt4allchat"
                 Description="GPT4All desktop chat app rewritten with Wails 3"
-                DisplayName="GPT4All Wails"
-                ExecutableName="gpt4all-wails"
+                DisplayName="GPT4All Chat"
+                ExecutableName="gpt4all-chat"
                 EntryPoint="Windows.FullTrustApplication">
                 
             </Application>
@@ -41,13 +41,13 @@
         </Dependencies>
         <Properties>
             <Framework>false</Framework>
-            <DisplayName>GPT4All Wails</DisplayName>
+            <DisplayName>GPT4All Chat</DisplayName>
             <PublisherDisplayName>Star Inc.</PublisherDisplayName>
             <Description>GPT4All desktop chat app rewritten with Wails 3</Description>
             <Logo>Assets\AppIcon.png</Logo>
         </Properties>
     </PackageInformation>
-    <SaveLocation PackagePath="gpt4all-wails.msix" />
+    <SaveLocation PackagePath="gpt4all-chat.msix" />
     <PackageIntegrity>
         <CertificatePath></CertificatePath>
     </PackageIntegrity>

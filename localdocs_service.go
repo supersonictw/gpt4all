@@ -7,10 +7,10 @@ import (
 	"sort"
 	"sync"
 
-	"github.com/supersonictw/gpt4all-wails/docparse"
-	"github.com/supersonictw/gpt4all-wails/inference"
-	"github.com/supersonictw/gpt4all-wails/rag"
-	"github.com/supersonictw/gpt4all-wails/store"
+	"github.com/supersonictw/gpt4all-chat/docparse"
+	"github.com/supersonictw/gpt4all-chat/inference"
+	"github.com/supersonictw/gpt4all-chat/rag"
+	"github.com/supersonictw/gpt4all-chat/store"
 )
 
 // IndexProgress reports document indexing state.

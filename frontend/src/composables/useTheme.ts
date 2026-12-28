@@ -2,7 +2,7 @@ import { ref, watch } from 'vue'
 
 export type Theme = 'light' | 'dark' | 'system'
 
-const STORAGE_KEY = 'gpt4all-wails-theme'
+const STORAGE_KEY = 'gpt4all-chat-theme'
 
 const theme = ref<Theme>('system')
 

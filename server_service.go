@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/supersonictw/gpt4all-wails/inference"
+	"github.com/supersonictw/gpt4all-chat/inference"
 )
 
 // ServerService exposes an OpenAI-compatible HTTP API backed by the
@@ -127,7 +127,7 @@ func (s *ServerService) handleModels(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, map[string]any{
 		"object": "list",
 		"data": []map[string]any{
-			{"id": id, "object": "model", "owned_by": "gpt4all-wails"},
+			{"id": id, "object": "model", "owned_by": "gpt4all-chat"},
 		},
 	})
 }
@@ -151,7 +151,7 @@ func (s *ServerService) handleChatCompletions(w http.ResponseWriter, r *http.Req
 		return
 	}
 	writeJSON(w, map[string]any{
-		"id":      "chatcmpl-gpt4all-wails",
+		"id":      "chatcmpl-gpt4all-chat",
 		"object":  "chat.completion",
 		"created": time.Now().Unix(),
 		"model":   req.Model,
@@ -183,7 +183,7 @@ func (s *ServerService) handleCompletions(w http.ResponseWriter, r *http.Request
 		return
 	}
 	writeJSON(w, map[string]any{
-		"id":      "cmpl-gpt4all-wails",
+		"id":      "cmpl-gpt4all-chat",
 		"object":  "text_completion",
 		"created": time.Now().Unix(),
 		"model":   req.Model,

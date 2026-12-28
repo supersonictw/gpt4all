@@ -4,11 +4,11 @@
         <key>CFBundlePackageType</key>
             <string>APPL</string>
         <key>CFBundleName</key>
-            <string>GPT4All Wails</string>
+            <string>GPT4All Chat</string>
         <key>CFBundleExecutable</key>
-            <string>gpt4all-wails</string>
+            <string>gpt4all-chat</string>
         <key>CFBundleIdentifier</key>
-            <string>inc.star.gpt4allwails</string>
+            <string>inc.star.gpt4allchat</string>
         <key>CFBundleVersion</key>
             <string>0.1.0</string>
         <key>CFBundleGetInfoString</key>

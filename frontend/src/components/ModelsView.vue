@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 import { Events } from '@wailsio/runtime'
-import * as ModelService from '../../bindings/github.com/supersonictw/gpt4all-wails/modelservice'
-import type { CatalogEntry, InstalledModel } from '../../bindings/github.com/supersonictw/gpt4all-wails/models/models'
-import type { DownloadProgress } from '../../bindings/github.com/supersonictw/gpt4all-wails/models/models'
+import * as ModelService from '../../bindings/github.com/supersonictw/gpt4all-chat/modelservice'
+import type { CatalogEntry, InstalledModel } from '../../bindings/github.com/supersonictw/gpt4all-chat/models/models'
+import type { DownloadProgress } from '../../bindings/github.com/supersonictw/gpt4all-chat/models/models'
 
 const emit = defineEmits<{ (e: 'use-model', path: string): void }>()
 

@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=gpt4all-wails
-Exec=gpt4all-wails
-Icon=gpt4all-wails
+Name=gpt4all-chat
+Exec=gpt4all-chat
+Icon=gpt4all-chat
 Categories=Development;
 Terminal=false
 Keywords=wails
