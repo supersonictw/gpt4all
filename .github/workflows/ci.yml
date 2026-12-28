@@ -47,7 +47,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: third_party/llama.cpp/build
-          key: llama-cpp-${{ steps.llama-sha.outputs.sha }}
+          key: llama-cpp-libs-v2-${{ steps.llama-sha.outputs.sha }}
 
       - name: Build llama.cpp static libraries
         if: steps.llama-cache.outputs.cache-hit != 'true'

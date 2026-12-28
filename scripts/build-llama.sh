@@ -21,7 +21,11 @@ cmake -B build \
   -DCMAKE_BUILD_TYPE=Release \
   .
 
-cmake --build build -j"$JOBS"
+# Build only the static libraries the cgo bridge links against
+# (-lllama -lggml -lggml-base -lggml-cpu). Skip app/, tools/ and other
+# targets: the app/ target is broken at the pinned upstream commit (b13729)
+# and irrelevant to us, and building everything wastes several minutes.
+cmake --build build -j"$JOBS" --target ggml ggml-base ggml-cpu llama
 
 echo "llama.cpp static libraries ready:"
 ls build/src/libllama.a build/ggml/src/libggml*.a
