@@ -1,0 +1,60 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-4-dev libwebkitgtk-6.0-dev cmake libfuse2
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install wails3 CLI
+        run: go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build llama.cpp static libraries
+        run: ./scripts/build-llama.sh
+
+      - name: Build application
+        run: wails3 build
+
+      - name: Package installers
+        run: wails3 package
+
+      - name: Create GitHub Release with installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          files=(bin/*.AppImage bin/*.deb bin/*.rpm bin/*.pkg.tar.zst bin/gpt4all-chat)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "no installers produced" >&2
+            exit 1
+          fi
+          gh release create "${{ github.ref_name }}" "${files[@]}" \
+            --title "${{ github.ref_name }}" --generate-notes

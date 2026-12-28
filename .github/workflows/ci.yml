@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-4-dev libwebkitgtk-6.0-dev cmake
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install wails3 CLI
+        run: go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Resolve llama.cpp submodule SHA
+        id: llama-sha
+        run: echo "sha=$(git -C third_party/llama.cpp rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache llama.cpp static build
+        id: llama-cache
+        uses: actions/cache@v4
+        with:
+          path: third_party/llama.cpp/build
+          key: llama-cpp-${{ steps.llama-sha.outputs.sha }}
+
+      - name: Build llama.cpp static libraries
+        if: steps.llama-cache.outputs.cache-hit != 'true'
+        run: ./scripts/build-llama.sh
+
+      - name: Build application (backend + frontend)
+        run: wails3 build
+
+      - name: Download test model (gemma-3-270m-it Q4_K_M)
+        run: |
+          curl -sSL -f --retry 3 -o "$RUNNER_TEMP/model.gguf" "https://ncurl.xyz/s/SGi_ypqHR" \
+            || curl -sSL -f --retry 3 -o "$RUNNER_TEMP/model.gguf" "https://huggingface.co/unsloth/gemma-3-270m-it-GGUF/resolve/main/gemma-3-270m-it-Q4_K_M.gguf"
+
+      - name: Run tests (full E2E with test model)
+        run: go test ./... -count=1
+        env:
+          GPT4ALL_CHAT_TEST_MODEL: ${{ runner.temp }}/model.gguf
