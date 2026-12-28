@@ -158,6 +158,7 @@ cmake-build-*
 .task
 .wails
 bin
+/gpt4all-wails
 frontend/dist
 frontend/node_modules
 build/bin/
