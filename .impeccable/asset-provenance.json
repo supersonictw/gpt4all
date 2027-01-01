@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2027-01-01T00:54:45.967Z",
+  "scope": "Only assets created or replaced for the Quiet Herbarium redesign and the final review captures. No clean-provenance claim is made for pre-existing or unrelated files elsewhere in build/ or the repository.",
+  "reviewCaptures": {
+    "directory": ".impeccable/review",
+    "rasterCount": 11,
+    "originEmbeddedInEveryPng": true,
+    "scanCommand": "impeccable embed-prompt --scan '.impeccable/review'",
+    "scanResult": "SCAN: 11 rasters, 0 missing",
+    "details": ".impeccable/review/verification.json",
+    "syntheticException": "rag-source-fixture.png is visibly and metadata labeled SYNTHETIC FIXTURE — NOT INFERENCE.md; it is layout evidence only, not real inference or real RAG-source E2E evidence"
+  },
+  "additionalRasterScans": [
+    {
+      "directory": "frontend/public",
+      "scanCommand": "impeccable embed-prompt --scan 'frontend/public'",
+      "scanResult": "SCAN: 2 rasters, 0 missing"
+    },
+    {
+      "file": "build/appicon.png",
+      "scanCommand": "impeccable embed-prompt build/appicon.png --read",
+      "scanResult": "embedded origin recovered successfully; scoped individually to avoid claiming provenance for unrelated pre-existing build/ rasters"
+    }
+  ],
+  "workingSources": [
+    {
+      "path": "/tmp/gpt4all-icon-chrome.png",
+      "role": "Working 1024x1024 transparent raster used to produce the shipping icon containers; not itself a shipping asset",
+      "origin": "Authored build/appicon.svg rendered by Chrome/Playwright at 1024x1024 with omit-background from http://127.0.0.1:9245/favicon.svg",
+      "sha256": "2b82d16d0415ee43b4a749bece3861b3e598fcfe21e2cd60ac41bea716b4f6e8"
+    }
+  ],
+  "assets": [
+    {
+      "path": "build/appicon.svg",
+      "kind": "vector",
+      "origin": "Authored for Quiet Herbarium using Leaf Green #2E5E3D, Plate Cream #F6F1E6, and the same leaf paths as frontend/src/components/AppIcon.vue; copied verbatim to frontend/public/favicon.svg",
+      "provenanceRecord": "this sidecar",
+      "sha256": "3c8face62104055809722d11e877ecb9dbf17673507dcc864e0261ac36bb64a3"
+    },
+    {
+      "path": "frontend/public/favicon.svg",
+      "kind": "vector",
+      "origin": "Verbatim copy of the authored build/appicon.svg",
+      "provenanceRecord": "this sidecar",
+      "sha256": "3c8face62104055809722d11e877ecb9dbf17673507dcc864e0261ac36bb64a3"
+    },
+    {
+      "path": "build/appicon.png",
+      "kind": "raster",
+      "origin": "Origin: authored build/appicon.svg rendered by Chrome/Playwright at 1024x1024 with omit-background from http://127.0.0.1:9245/favicon.svg; working raster copied from /tmp/gpt4all-icon-chrome.png.",
+      "provenanceRecord": "embedded PNG tEXt; recovered with impeccable embed-prompt build/appicon.png --read",
+      "sha256": "935709fed06208eb64b2c7f32018ee99436df30044b483ecfea927f2766a080b"
+    },
+    {
+      "path": "frontend/public/favicon-32.png",
+      "kind": "raster",
+      "origin": "Origin: GPT4All Chat favicon raster derived from the authored build/appicon.svg and build/appicon.png brand artwork.",
+      "provenanceRecord": "embedded PNG tEXt; recovered with impeccable embed-prompt frontend/public/favicon-32.png --read",
+      "sha256": "f2db8e052e7a95820c2ed52b66b6ea3e8abd2d7db55e3a46ebaa9b77fdecca47"
+    },
+    {
+      "path": "frontend/public/favicon-180.png",
+      "kind": "raster",
+      "origin": "Origin: GPT4All Chat favicon raster derived from the authored build/appicon.svg and build/appicon.png brand artwork.",
+      "provenanceRecord": "embedded PNG tEXt; recovered with impeccable embed-prompt frontend/public/favicon-180.png --read",
+      "sha256": "d6722aa115b3195d7e49da1b976f733163901f08f8f051d4967735e4f47b42e8"
+    },
+    {
+      "path": "build/darwin/icons.icns",
+      "kind": "icon-container",
+      "origin": "Replaced during this redesign with a locally encoded ICNS derived from the authored Quiet Herbarium SVG and the Chrome-rendered /tmp/gpt4all-icon-chrome.png artwork",
+      "provenanceRecord": "this sidecar; ICNS is not a PNG raster supported by embed-prompt",
+      "encoderCommand": "Not retained in the available post-compaction session record; no encoder is guessed here",
+      "sha256": "39c85b2abc14a6df256324f30292cdbd25c732d0148738f85f6ea31e3b068509"
+    },
+    {
+      "path": "build/windows/icon.ico",
+      "kind": "icon-container",
+      "origin": "Replaced during this redesign with a locally encoded multi-size ICO derived from the authored Quiet Herbarium SVG and the Chrome-rendered /tmp/gpt4all-icon-chrome.png artwork",
+      "provenanceRecord": "this sidecar; ICO is not a PNG raster supported by embed-prompt",
+      "encoderCommand": "Not retained in the available post-compaction session record; no encoder is guessed here",
+      "sha256": "5c70ccb224d0c052ab990b3d7d193b27bc31f3d6dbd754ea0baaa2e3aeb1f078"
+    },
+    {
+      "path": "frontend/public/favicon.ico",
+      "kind": "icon-container",
+      "origin": "Created during this redesign as a locally encoded multi-size ICO derived from the authored Quiet Herbarium SVG and Chrome-rendered artwork",
+      "provenanceRecord": "this sidecar; ICO is not a PNG raster supported by embed-prompt",
+      "encoderCommand": "Not retained in the available post-compaction session record; no encoder is guessed here",
+      "sha256": "4cadea00b54da4d90d1f434c78fd5cd92d47ce3a52f99f83345eab15fda08737"
+    },
+    {
+      "path": "frontend/public/fonts/noto-serif-latin.woff2",
+      "kind": "font",
+      "origin": "Noto Serif variable WOFF2, foundry metadata GOOG, font version 132055. The bundled OFL identifies Copyright 2022 The Noto Project Authors and upstream https://github.com/notofonts/latin-greek-cyrillic. The exact download URL was not retained in the available post-compaction record.",
+      "license": "SIL Open Font License 1.1; see frontend/public/fonts/OFL.txt",
+      "provenanceRecord": "this sidecar and bundled OFL.txt",
+      "sha256": "9f36107f7918309d0ffcc7d12ba636a247af36ba337f91f836173dab66a3b27e"
+    },
+    {
+      "path": "frontend/public/fonts/noto-serif-latin-ext.woff2",
+      "kind": "font",
+      "origin": "Noto Serif variable WOFF2 latin-ext subset, foundry metadata GOOG, font version 132055. The bundled OFL identifies Copyright 2022 The Noto Project Authors and upstream https://github.com/notofonts/latin-greek-cyrillic. The exact download URL was not retained in the available post-compaction record.",
+      "license": "SIL Open Font License 1.1; see frontend/public/fonts/OFL.txt",
+      "provenanceRecord": "this sidecar and bundled OFL.txt",
+      "sha256": "ffa443a880b36a1a1c223e23b139dba6a35ffa9c3512bfcdaf92b81ae3f5c002"
+    },
+    {
+      "path": "frontend/public/fonts/OFL.txt",
+      "kind": "license",
+      "origin": "SIL Open Font License 1.1 text bundled with the self-hosted Noto Serif fonts; copyright 2022 The Noto Project Authors",
+      "provenanceRecord": "this sidecar",
+      "sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a"
+    }
+  ],
+  "statusUpdatedAt": "2027-01-01T01:50:38.329Z",
+  "completionStatus": {
+    "state": "incomplete",
+    "finishRequirementSatisfied": false,
+    "buildScan": {
+      "command": "impeccable embed-prompt --scan 'build'",
+      "result": "SCAN: 15 rasters, 14 missing",
+      "totalRasters": 15,
+      "missingEmbeddedOrigins": 14,
+      "meaning": "Missing means no recoverable embedded origin; it does not necessarily mean the file is absent from disk."
+    },
+    "details": "docs/asset-provenance-status.md",
+    "note": "The scoped created/replaced-asset records below remain valid, but they do not satisfy the every-shipping-raster FINISH requirement."
+  },
+  "knownGaps": [
+    {
+      "id": "shipping-raster-provenance",
+      "status": "incomplete",
+      "detail": "14 of 15 build rasters lack recoverable embedded origins; packaging icon containers also need individual review."
+    },
+    {
+      "id": "real-gguf-and-rag-e2e",
+      "status": "not-exercised",
+      "detail": "Synthetic review fixtures are layout evidence only."
+    },
+    {
+      "id": "coarse-pointer-reopen",
+      "status": "not-implemented",
+      "detail": "The additional 40px coarse-pointer override is absent; current sizing is viewport-based."
+    }
+  ],
+  "evidenceDurability": {
+    "reviewDirectory": ".impeccable/review",
+    "reviewDirectoryPolicy": "Local runtime state only; .impeccable/review/.gitignore contains * and says never committed.",
+    "durableEvidence": [
+      "docs/verification-current.md",
+      "docs/evidence/computed-styles-2027-01-01.json",
+      "docs/asset-provenance-status.md"
+    ],
+    "recordedHashCheck": {
+      "matched": 12,
+      "total": 12,
+      "checkedAt": "2027-01-01T01:50:38.329Z",
+      "scope": "11 assets entries plus one recorded working source; does not expand provenance scope"
+    }
+  }
+}

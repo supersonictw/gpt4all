@@ -6,7 +6,8 @@ import (
 	"github.com/supersonictw/gpt4all-chat/store"
 )
 
-// Settings are the persisted application preferences.
+// Settings are the persisted Go-backed application preferences.
+// Theme and locale are stored separately in WebView localStorage.
 type Settings struct {
 	ChatModelPath      string `json:"chatModelPath"`
 	EmbeddingModelPath string `json:"embeddingModelPath"`
@@ -19,7 +20,7 @@ func DefaultSettings() Settings {
 	return Settings{ServerPort: 8080, MaxTokens: 256}
 }
 
-// SettingsService persists application preferences in the store.
+// SettingsService persists Go-backed settings in the store.
 type SettingsService struct {
 	store *store.Store
 }

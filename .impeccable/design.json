@@ -1,0 +1,707 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2027-01-01T02:00:45.736Z",
+  "title": "Design System: GPT4All Chat",
+  "extensions": {
+    "colorMeta": {
+      "background": {
+        "role": "neutral",
+        "displayName": "Plate Cream",
+        "canonical": "hsl(41.2 47.1% 93.3%)",
+        "hex": "#F6F1E6",
+        "oklch": "oklch(95.9% 0.016 86.7)",
+        "dark": {
+          "displayName": "Winter Husk",
+          "canonical": "hsl(144 12.2% 8%)",
+          "hex": "#121714"
+        },
+        "tonalRamp": [
+          "#0C0B09",
+          "#2B2924",
+          "#4B4740",
+          "#6D685F",
+          "#908C82",
+          "#B2AEA4",
+          "#D1CDC6",
+          "#F0EEE9"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Fruit Black",
+        "canonical": "hsl(120 5.5% 10.8%)",
+        "hex": "#1A1D1A",
+        "oklch": "oklch(22.7% 0.007 145.4)",
+        "dark": {
+          "displayName": "Silver Sage",
+          "canonical": "hsl(111.4 13% 78.8%)",
+          "hex": "#C4D0C2"
+        },
+        "tonalRamp": [
+          "#0A0B0A",
+          "#282928",
+          "#464946",
+          "#666A66",
+          "#898D89",
+          "#ABAFAB",
+          "#CCCFCC",
+          "#EDEFED"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Porcelain",
+        "canonical": "hsl(42.9 100% 98.6%)",
+        "hex": "#FFFDF8",
+        "oklch": "oklch(99.4% 0.007 89.4)",
+        "dark": {
+          "displayName": "Surface",
+          "canonical": "hsl(133.3 14.3% 12.4%)",
+          "hex": "#1B241D"
+        },
+        "tonalRamp": [
+          "#0C0B0A",
+          "#2A2926",
+          "#494844",
+          "#6A6964",
+          "#8E8C87",
+          "#AFAEA9",
+          "#CFCECA",
+          "#EFEEEC"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Leaf Green",
+        "canonical": "hsl(138.8 34.3% 27.5%)",
+        "hex": "#2E5E3D",
+        "oklch": "oklch(43.9% 0.076 152.3)",
+        "dark": {
+          "displayName": "Leaf Light",
+          "canonical": "hsl(114.3 29.3% 64.5%)",
+          "hex": "#8FBF8A"
+        },
+        "tonalRamp": [
+          "#030E06",
+          "#162F1E",
+          "#2A5236",
+          "#457653",
+          "#689A76",
+          "#8EBB99",
+          "#B5D8BD",
+          "#DEF6E4"
+        ]
+      },
+      "primary-foreground": {
+        "role": "neutral",
+        "displayName": "Porcelain",
+        "canonical": "hsl(42.9 100% 98.6%)",
+        "hex": "#FFFDF8",
+        "oklch": "oklch(99.4% 0.007 89.4)",
+        "dark": {
+          "displayName": "Winter Husk",
+          "canonical": "hsl(144 12.2% 8%)",
+          "hex": "#121714"
+        },
+        "tonalRamp": [
+          "#0C0B0A",
+          "#2A2926",
+          "#494844",
+          "#6A6964",
+          "#8E8C87",
+          "#AFAEA9",
+          "#CFCECA",
+          "#EFEEEC"
+        ]
+      },
+      "secondary": {
+        "role": "accent",
+        "displayName": "Pale Leaf",
+        "canonical": "hsl(90 25.9% 89.4%)",
+        "hex": "#E4EBDD",
+        "oklch": "oklch(93.1% 0.020 128.8)",
+        "dark": {
+          "displayName": "Elevated",
+          "canonical": "hsl(135 14.3% 16.5%)",
+          "hex": "#243027"
+        },
+        "tonalRamp": [
+          "#0A0C09",
+          "#272A24",
+          "#454A40",
+          "#656B5F",
+          "#888F82",
+          "#AAB0A4",
+          "#CBD0C6",
+          "#ECF0E9"
+        ]
+      },
+      "secondary-foreground": {
+        "role": "primary",
+        "displayName": "Leaf Green",
+        "canonical": "hsl(138.8 34.3% 27.5%)",
+        "hex": "#2E5E3D",
+        "oklch": "oklch(43.9% 0.076 152.3)",
+        "dark": {
+          "displayName": "Silver Sage",
+          "canonical": "hsl(111.4 13% 78.8%)",
+          "hex": "#C4D0C2"
+        },
+        "tonalRamp": [
+          "#030E06",
+          "#162F1E",
+          "#2A5236",
+          "#457653",
+          "#689A76",
+          "#8EBB99",
+          "#B5D8BD",
+          "#DEF6E4"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "hsl(114 5.1% 38.8%)",
+        "hex": "#5F685E",
+        "oklch": "oklch(50.6% 0.019 142.5)",
+        "dark": {
+          "displayName": "Muted Silver Sage",
+          "canonical": "hsl(120 8% 63.3%)",
+          "hex": "#9AA99A"
+        },
+        "tonalRamp": [
+          "#0A0C09",
+          "#262A25",
+          "#434A42",
+          "#636C62",
+          "#868F85",
+          "#A8B1A7",
+          "#C9D0C8",
+          "#EBF0EB"
+        ]
+      },
+      "accent": {
+        "role": "accent",
+        "displayName": "Accent Sage",
+        "canonical": "hsl(96 26.3% 88.8%)",
+        "hex": "#E1EADB",
+        "oklch": "oklch(92.6% 0.022 132.7)",
+        "dark": {
+          "displayName": "Elevated",
+          "canonical": "hsl(135 14.3% 16.5%)",
+          "hex": "#243027"
+        },
+        "tonalRamp": [
+          "#0A0C09",
+          "#262A24",
+          "#444A40",
+          "#646C5F",
+          "#878F81",
+          "#A9B1A4",
+          "#CAD0C6",
+          "#ECF0E9"
+        ]
+      },
+      "accent-foreground": {
+        "role": "primary",
+        "displayName": "Leaf Green",
+        "canonical": "hsl(138.8 34.3% 27.5%)",
+        "hex": "#2E5E3D",
+        "oklch": "oklch(43.9% 0.076 152.3)",
+        "dark": {
+          "displayName": "Silver Sage",
+          "canonical": "hsl(111.4 13% 78.8%)",
+          "hex": "#C4D0C2"
+        },
+        "tonalRamp": [
+          "#030E06",
+          "#162F1E",
+          "#2A5236",
+          "#457653",
+          "#689A76",
+          "#8EBB99",
+          "#B5D8BD",
+          "#DEF6E4"
+        ]
+      },
+      "destructive": {
+        "role": "feedback",
+        "displayName": "Brick",
+        "canonical": "hsl(2.3 76.2% 39.6%)",
+        "hex": "#B21E18",
+        "oklch": "oklch(49.3% 0.183 28.6)",
+        "dark": {
+          "displayName": "Brick Light",
+          "canonical": "hsl(0 90.6% 70.8%)",
+          "hex": "#F87171"
+        },
+        "tonalRamp": [
+          "#200000",
+          "#520303",
+          "#880C0A",
+          "#BB2A21",
+          "#E65447",
+          "#FF8070",
+          "#FFAD9E",
+          "#FFDACF"
+        ]
+      },
+      "warning": {
+        "role": "feedback",
+        "displayName": "Amber",
+        "canonical": "hsl(26 90.5% 37.1%)",
+        "hex": "#B45309",
+        "oklch": "oklch(55.6% 0.146 49.1)",
+        "dark": {
+          "displayName": "Amber Light",
+          "canonical": "hsl(37.2 64.5% 56.9%)",
+          "hex": "#D8A24A"
+        },
+        "tonalRamp": [
+          "#1B0400",
+          "#491700",
+          "#792C00",
+          "#A84800",
+          "#D16D2F",
+          "#F0935F",
+          "#FFBA92",
+          "#FFE2C8"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Parchment",
+        "canonical": "hsl(42 20.8% 81.2%)",
+        "hex": "#D9D3C5",
+        "oklch": "oklch(86.8% 0.020 87.7)",
+        "dark": {
+          "displayName": "Border",
+          "canonical": "hsl(137.1 12.1% 22.7%)",
+          "hex": "#334137"
+        },
+        "tonalRamp": [
+          "#0C0B08",
+          "#2B2922",
+          "#4B473D",
+          "#6E685C",
+          "#918C7F",
+          "#B3ADA1",
+          "#D1CDC4",
+          "#F1EEE8"
+        ]
+      },
+      "input": {
+        "role": "neutral",
+        "displayName": "Warm Gray",
+        "canonical": "hsl(41.7 9.2% 51.2%)",
+        "hex": "#8E8777",
+        "oklch": "oklch(62.5% 0.025 87.3)",
+        "dark": {
+          "displayName": "Husk Gray",
+          "canonical": "hsl(133.3 8.1% 43.5%)",
+          "hex": "#66786A"
+        },
+        "tonalRamp": [
+          "#0D0B07",
+          "#2C2921",
+          "#4C473B",
+          "#6F6859",
+          "#938C7C",
+          "#B4AD9E",
+          "#D2CDC1",
+          "#F2EEE6"
+        ]
+      },
+      "ring": {
+        "role": "primary",
+        "displayName": "Leaf Green",
+        "canonical": "hsl(138.8 34.3% 27.5%)",
+        "hex": "#2E5E3D",
+        "oklch": "oklch(43.9% 0.076 152.3)",
+        "dark": {
+          "displayName": "Leaf Light",
+          "canonical": "hsl(114.3 29.3% 64.5%)",
+          "hex": "#8FBF8A"
+        },
+        "tonalRamp": [
+          "#030E06",
+          "#162F1E",
+          "#2A5236",
+          "#457653",
+          "#689A76",
+          "#8EBB99",
+          "#B5D8BD",
+          "#DEF6E4"
+        ]
+      },
+      "sidebar": {
+        "role": "neutral",
+        "displayName": "Sidebar Cream",
+        "canonical": "hsl(42.4 36.2% 90.8%)",
+        "hex": "#F0EBDF",
+        "oklch": "oklch(94.1% 0.017 88.4)",
+        "dark": {
+          "displayName": "Sidebar Husk",
+          "canonical": "hsl(132 13.5% 7.3%)",
+          "hex": "#101511"
+        },
+        "tonalRamp": [
+          "#0C0B08",
+          "#2B2923",
+          "#4B473F",
+          "#6D695E",
+          "#908C81",
+          "#B2AEA3",
+          "#D1CDC5",
+          "#F0EEE9"
+        ]
+      },
+      "sidebar-foreground": {
+        "role": "neutral",
+        "displayName": "Fruit Black",
+        "canonical": "hsl(120 5.5% 10.8%)",
+        "hex": "#1A1D1A",
+        "oklch": "oklch(22.7% 0.007 145.4)",
+        "dark": {
+          "displayName": "Silver Sage",
+          "canonical": "hsl(111.4 13% 78.8%)",
+          "hex": "#C4D0C2"
+        },
+        "tonalRamp": [
+          "#0A0B0A",
+          "#282928",
+          "#464946",
+          "#666A66",
+          "#898D89",
+          "#ABAFAB",
+          "#CCCFCC",
+          "#EDEFED"
+        ]
+      },
+      "source": {
+        "role": "evidence",
+        "displayName": "Sage",
+        "canonical": "hsl(112.7 18.2% 55.9%)",
+        "hex": "#7FA37A",
+        "oklch": "oklch(67.8% 0.071 141.6)",
+        "dark": {
+          "displayName": "Leaf Light",
+          "canonical": "hsl(114.3 29.3% 64.5%)",
+          "hex": "#8FBF8A"
+        },
+        "tonalRamp": [
+          "#060E05",
+          "#1C2E1A",
+          "#355031",
+          "#51734D",
+          "#74976F",
+          "#98B993",
+          "#BCD7B8",
+          "#E3F4E0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Welcome title only; part of the serif reserve."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Advanced-page content headings in PageShell; never a top bar."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings, sidebar brand, and strong row labels."
+      },
+      "root": {
+        "displayName": "Root",
+        "purpose": "Computed body default: 14px with a unitless 1.5 line height (21px)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Tailwind text-sm UI text used by settings inputs and many controls."
+      },
+      "message": {
+        "displayName": "Message",
+        "purpose": "Welcome copy, user messages, and the composer textarea at 14px/24px."
+      },
+      "prose": {
+        "displayName": "Prose",
+        "purpose": "Unboxed assistant messages (.msg-prose), max measure 75ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "History counts, relevance scores, chips, and compact input text."
+      },
+      "label-strong": {
+        "displayName": "Label Strong",
+        "purpose": "History headings, compact buttons, and selected metadata using font-medium."
+      },
+      "hint": {
+        "displayName": "Hint",
+        "purpose": "Composer Enter hint; the locale button is a separate 11px/500 case."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Standard text-sm font-medium actions at 14px/20px."
+      },
+      "button-compact": {
+        "displayName": "Button Compact",
+        "purpose": "Text-xs font-medium actions such as composer Load Model."
+      },
+      "select": {
+        "displayName": "Select",
+        "purpose": "Compact selects at 12px with computed line-height normal; settings selects use 14px."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Server endpoint block only; the documented exception to the sans UI stack."
+      },
+      "source-title": {
+        "displayName": "Source Title",
+        "purpose": "Document names in the source strip; Noto Serif 14px/20px at weight 500."
+      }
+    },
+    "shadows": [
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 2px hsl(138.8 34.3% 27.5% / 0.2)",
+        "purpose": "Input, select, and composer focus (Tailwind ring-2 ring-primary/20); dark theme uses hsl(114.3 29.3% 64.5% / 0.2)."
+      },
+      {
+        "name": "focus-outline",
+        "value": "outline: 2px solid var(--ring); outline-offset: 2px",
+        "purpose": "Global :focus-visible treatment applied to every control in index.css."
+      },
+      {
+        "name": "flat-surfaces",
+        "value": "none",
+        "purpose": "At rest, cards, sidebar, composer, and bubbles carry no ambient, structural, or hover box-shadow; the documented focus rings are the only exception, and depth comes from tonal steps and 1px borders."
+      }
+    ],
+    "motion": [
+      {
+        "name": "color-transition",
+        "value": "background-color 150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Buttons, nav rows, and inputs (Tailwind transition-colors duration-150)."
+      },
+      {
+        "name": "sidebar-slide",
+        "value": "transform, width 200ms ease-out",
+        "purpose": "Sidebar expand/collapse on desktop and drawer slide on mobile (transition-[transform,width] duration-200 ease-out)."
+      },
+      {
+        "name": "source-reveal",
+        "value": "opacity, transform, clip-path 180ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Source strip enter: 4px rise with clip-path wipe (source-reveal-enter-active)."
+      },
+      {
+        "name": "cursor-blink",
+        "value": "1s steps(2, start) infinite",
+        "purpose": "Streaming cursor blink in assistant prose; disabled under prefers-reduced-motion."
+      },
+      {
+        "name": "spin",
+        "value": "1s linear infinite",
+        "purpose": "Loader icon while generating or loading a model (Tailwind animate-spin)."
+      },
+      {
+        "name": "reduced-motion-guard",
+        "value": "0.01ms",
+        "purpose": "prefers-reduced-motion: reduce collapses all animation/transition durations and stops the streaming cursor."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px",
+        "purpose": "Source strip items sit inline (max 28rem); composer details and docs rows go horizontal."
+      },
+      {
+        "name": "md",
+        "value": "768px",
+        "purpose": "Sidebar switches between offcanvas drawer and static collapsible column; reopen changes from 40px below 768px to 36px at wider viewports. This is viewport evidence only; the additional coarse-pointer override is not implemented."
+      },
+      {
+        "name": "lg",
+        "value": "1024px",
+        "purpose": "Docs view splits into a 240px collections column plus a fluid main."
+      }
+    ],
+    "computedStyleEvidence": {
+      "path": "docs/evidence/computed-styles-2027-01-01.json",
+      "capturedAt": "2027-01-01T01:45:08.443Z",
+      "scope": "Browser layout and computed-style evidence only. Wails backend services are unavailable in the browser session; the chip and source-strip fixture are synthetic, not real inference or RAG E2E evidence."
+    },
+    "knownGaps": [
+      {
+        "id": "coarse-pointer-reopen",
+        "status": "not-implemented",
+        "detail": "The requested additional 40px coarse-pointer override is absent. A 1440px touch context reported pointer:coarse=true and a 36px reopen button on 2027-01-01."
+      },
+      {
+        "id": "real-gguf-and-rag-e2e",
+        "status": "not-exercised",
+        "detail": "Real GGUF inference and real RAG-source rendering have not been exercised; synthetic layout evidence must not be presented as E2E proof."
+      },
+      {
+        "id": "shipping-raster-provenance",
+        "status": "incomplete",
+        "detail": "The build scan found 15 rasters with 14 missing from the scoped provenance sidecar. See docs/asset-provenance-status.md."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button Auto",
+      "kind": "button",
+      "refersTo": "button-primary-single-line",
+      "description": "Solid leaf-green action. With the current single-line label, padding 8px 12px and 14px/20px type compute to 36px high; the height is content-driven, not a universal fixed height.",
+      "html": "<button class=\"ds-button-primary-auto\" type=\"button\">Save settings</button>",
+      "css": ".ds-button-primary-auto{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;padding:8px 12px;border:0;border-radius:12px;background:var(--primary,hsl(138.8 34.3% 27.5%));color:var(--primary-foreground,hsl(42.9 100% 98.6%));font-family:Inter,\"Noto Sans\",\"Noto Sans CJK TC\",\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",sans-serif;font-size:14px;font-weight:500;line-height:20px;cursor:pointer;transition:background-color 150ms cubic-bezier(0.4,0,0.2,1),color 150ms cubic-bezier(0.4,0,0.2,1),border-color 150ms cubic-bezier(0.4,0,0.2,1)}\n.ds-button-primary-auto:hover{background:color-mix(in srgb,var(--primary,hsl(138.8 34.3% 27.5%)) 90%,transparent)}\n.ds-button-primary-auto:focus-visible{outline:2px solid var(--ring,hsl(138.8 34.3% 27.5%));outline-offset:2px}\n.ds-button-primary-auto:active{background:color-mix(in srgb,var(--primary,hsl(138.8 34.3% 27.5%)) 80%,transparent)}\n.ds-button-primary-auto:disabled{opacity:.5;cursor:not-allowed}"
+    },
+    {
+      "name": "Primary Button Compact",
+      "kind": "button",
+      "refersTo": "button-primary-compact",
+      "description": "Fixed 36px compact primary action such as composer Load Model: 0 12px padding and 12px/16px type at weight 500.",
+      "html": "<button class=\"ds-button-primary-compact\" type=\"button\">Load Model</button>",
+      "css": ".ds-button-primary-compact{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:36px;padding:0 12px;border:0;border-radius:12px;background:var(--primary,hsl(138.8 34.3% 27.5%));color:var(--primary-foreground,hsl(42.9 100% 98.6%));font-family:Inter,\"Noto Sans\",\"Noto Sans CJK TC\",\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",sans-serif;font-size:12px;font-weight:500;line-height:16px;cursor:pointer;transition:background-color 150ms cubic-bezier(0.4,0,0.2,1),color 150ms cubic-bezier(0.4,0,0.2,1),border-color 150ms cubic-bezier(0.4,0,0.2,1)}\n.ds-button-primary-compact:hover{background:color-mix(in srgb,var(--primary,hsl(138.8 34.3% 27.5%)) 90%,transparent)}\n.ds-button-primary-compact:focus-visible{outline:2px solid var(--ring,hsl(138.8 34.3% 27.5%));outline-offset:2px}\n.ds-button-primary-compact:active{background:color-mix(in srgb,var(--primary,hsl(138.8 34.3% 27.5%)) 80%,transparent)}\n.ds-button-primary-compact:disabled{opacity:.5;cursor:not-allowed}"
+    },
+    {
+      "name": "Ghost Button Auto",
+      "kind": "button",
+      "refersTo": "button-ghost-single-line",
+      "description": "Bordered card-surface action such as Load Catalog or a theme button. Single-line content computes to 38px including the 1px border; hover uses the accent wash.",
+      "html": "<button class=\"ds-button-ghost-auto\" type=\"button\">Load Catalog</button>",
+      "css": ".ds-button-ghost-auto{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;padding:8px 12px;border:1px solid var(--border,hsl(42 20.8% 81.2%));border-radius:12px;background:var(--card,hsl(42.9 100% 98.6%));color:var(--foreground,hsl(120 5.5% 10.8%));font-family:Inter,\"Noto Sans\",\"Noto Sans CJK TC\",\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",sans-serif;font-size:14px;font-weight:500;line-height:20px;cursor:pointer;transition:background-color 150ms cubic-bezier(0.4,0,0.2,1),color 150ms cubic-bezier(0.4,0,0.2,1),border-color 150ms cubic-bezier(0.4,0,0.2,1)}\n.ds-button-ghost-auto:hover{background:var(--accent,hsl(96 26.3% 88.8%))}\n.ds-button-ghost-auto:focus-visible{outline:2px solid var(--ring,hsl(138.8 34.3% 27.5%));outline-offset:2px}\n.ds-button-ghost-auto:active{background:color-mix(in srgb,var(--accent,hsl(96 26.3% 88.8%)) 70%,transparent)}\n.ds-button-ghost-auto:disabled{opacity:.5;cursor:not-allowed}"
+    },
+    {
+      "name": "Circular Icon Buttons",
+      "kind": "button",
+      "refersTo": "icon-button-reopen",
+      "description": "Current viewport-only anatomy: reopen is 40px below 768px and 36px at wider widths; sidebar close is a separate transparent 36px button with a left-chevron (<) icon. No pointer:coarse override is implemented, so a coarse desktop still measures 36px.",
+      "html": "<div class=\"ds-icon-button-group\"><button class=\"ds-icon-reopen\" type=\"button\" aria-label=\"Open chat history\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M4 6h16M4 12h16M4 18h16\"/></svg></button><button class=\"ds-icon-close\" type=\"button\" aria-label=\"Close chat history\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\"/></svg></button></div>",
+      "css": ".ds-icon-button-group{display:flex;align-items:center;gap:8px}\n.ds-icon-reopen,.ds-icon-close{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;padding:0;border-radius:999px;color:var(--muted-foreground,hsl(114 5.1% 38.8%));cursor:pointer;transition:background-color 150ms cubic-bezier(0.4,0,0.2,1),color 150ms cubic-bezier(0.4,0,0.2,1),border-color 150ms cubic-bezier(0.4,0,0.2,1)}\n.ds-icon-reopen{width:40px;height:40px;border:1px solid var(--input,hsl(41.7 9.2% 51.2%));background:var(--card,hsl(42.9 100% 98.6%))}\n.ds-icon-close{width:36px;height:36px;border:0;background:transparent}\n@media (min-width:768px){.ds-icon-reopen{width:36px;height:36px}}\n.ds-icon-reopen:hover,.ds-icon-close:hover{background:var(--accent,hsl(96 26.3% 88.8%));color:var(--accent-foreground,hsl(138.8 34.3% 27.5%))}\n.ds-icon-reopen:focus-visible,.ds-icon-close:focus-visible{outline:2px solid var(--ring,hsl(138.8 34.3% 27.5%));outline-offset:2px}\n.ds-icon-reopen:active,.ds-icon-close:active{background:color-mix(in srgb,var(--accent,hsl(96 26.3% 88.8%)) 70%,transparent)}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Settings-sized text input: 40px high, 0 12px padding, 14px/20px type, 12px radius, primary caret and a primary border plus 2px 20% ring on focus. Compact 36px variants are documented in DESIGN.md.",
+      "html": "<input class=\"ds-input-field\" type=\"text\" placeholder=\"/path/to/model.gguf\" aria-label=\"Model path\"/>",
+      "css": ".ds-input-field{box-sizing:border-box;width:100%;height:40px;padding:0 12px;border:1px solid var(--input,hsl(41.7 9.2% 51.2%));border-radius:12px;background:var(--card,hsl(42.9 100% 98.6%));color:var(--foreground,hsl(120 5.5% 10.8%));font-family:Inter,\"Noto Sans\",\"Noto Sans CJK TC\",\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",sans-serif;font-size:14px;font-weight:400;line-height:20px;outline:none;caret-color:var(--primary,hsl(138.8 34.3% 27.5%));transition:background-color 150ms cubic-bezier(0.4,0,0.2,1),color 150ms cubic-bezier(0.4,0,0.2,1),border-color 150ms cubic-bezier(0.4,0,0.2,1)}\n.ds-input-field::placeholder{color:var(--muted-foreground,hsl(114 5.1% 38.8%));opacity:1}\n.ds-input-field:hover{border-color:color-mix(in srgb,var(--input,hsl(41.7 9.2% 51.2%)) 55%,var(--foreground,hsl(120 5.5% 10.8%)))}\n.ds-input-field:focus-visible{border-color:var(--primary,hsl(138.8 34.3% 27.5%));box-shadow:0 0 0 2px color-mix(in srgb,var(--primary,hsl(138.8 34.3% 27.5%)) 20%,transparent)}\n.ds-input-field:active{border-color:var(--primary,hsl(138.8 34.3% 27.5%))}\n.ds-input-field:disabled{opacity:.5;cursor:not-allowed}"
+    },
+    {
+      "name": "Sidebar Nav Item",
+      "kind": "nav",
+      "refersTo": "sidebar-nav-item",
+      "description": "Advanced sidebar navigation rows: borderless 12px/16px weight-500 ghost items with rounded-lg, muted idle text, bg-accent/50 hover, and bg-accent/70 active rows with accent-foreground text. History rows are a separate variant with border-primary/30 and full bg-accent when active.",
+      "html": "<nav class=\"ds-sidebar-nav\" aria-label=\"Advanced\"><button class=\"ds-sidebar-nav-item ds-is-active\" type=\"button\" aria-current=\"page\">Models</button><button class=\"ds-sidebar-nav-item\" type=\"button\">Docs</button></nav>",
+      "css": ".ds-sidebar-nav{display:flex;flex-direction:column;gap:2px;padding:8px;border-top:1px solid var(--border,hsl(42 20.8% 81.2%));background:var(--sidebar,hsl(42.4 36.2% 90.8%))}\n.ds-sidebar-nav-item{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;padding:8px 12px;border:0;border-radius:12px;background:transparent;color:var(--muted-foreground,hsl(114 5.1% 38.8%));font-family:Inter,\"Noto Sans\",\"Noto Sans CJK TC\",\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",sans-serif;font-size:12px;font-weight:500;line-height:16px;text-align:left;cursor:pointer;transition:background-color 150ms cubic-bezier(0.4,0,0.2,1),color 150ms cubic-bezier(0.4,0,0.2,1)}\n.ds-sidebar-nav-item:hover{background:color-mix(in srgb,var(--accent,hsl(96 26.3% 88.8%)) 50%,transparent);color:var(--foreground,hsl(120 5.5% 10.8%))}\n.ds-sidebar-nav-item:focus-visible{outline:2px solid var(--ring,hsl(138.8 34.3% 27.5%));outline-offset:2px}\n.ds-sidebar-nav-item:active{background:color-mix(in srgb,var(--accent,hsl(96 26.3% 88.8%)) 70%,transparent)}\n.ds-sidebar-nav-item.ds-is-active,.ds-sidebar-nav-item[aria-current=\"page\"]{background:color-mix(in srgb,var(--accent,hsl(96 26.3% 88.8%)) 70%,transparent);color:var(--accent-foreground,hsl(138.8 34.3% 27.5%))}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Static metadata chip: 2px 8px padding, canonical 999px radius, secondary background, secondary-foreground text, and 12px/16px type at weight 400 with tabular numbers.",
+      "html": "<span class=\"ds-chip\">Q4_K_M</span> <span class=\"ds-chip\">4.2 GB</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:var(--secondary,hsl(90 25.9% 89.4%));color:var(--secondary-foreground,hsl(138.8 34.3% 27.5%));font-family:Inter,\"Noto Sans\",\"Noto Sans CJK TC\",\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",sans-serif;font-size:12px;font-weight:400;line-height:16px;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Canonical 16px-padded card variant: flat 16px radius, 1px border, card background, 14px/21px body text, and 14px/20px weight-600 titles; no resting shadow. This is not universal panel padding: Docs collections use 12px and Settings sections use responsive 16px/20px.",
+      "html": "<section class=\"ds-card\"><h3 class=\"ds-card-title\">Installed models</h3><p class=\"ds-card-row\">Local GGUF models appear here.</p></section>",
+      "css": ".ds-card{box-sizing:border-box;padding:16px;border:1px solid var(--border,hsl(42 20.8% 81.2%));border-radius:16px;background:var(--card,hsl(42.9 100% 98.6%));color:var(--foreground,hsl(120 5.5% 10.8%));font-family:Inter,\"Noto Sans\",\"Noto Sans CJK TC\",\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",sans-serif;font-size:14px;font-weight:400;line-height:21px}\n.ds-card-title{margin:0 0 8px;font-size:14px;font-weight:600;line-height:20px}\n.ds-card-row{margin:0;padding:12px 0;border-top:1px solid var(--border,hsl(42 20.8% 81.2%));color:var(--muted-foreground,hsl(114 5.1% 38.8%))}"
+    },
+    {
+      "name": "Composer",
+      "kind": "custom",
+      "refersTo": "composer",
+      "description": "Bottom chat composer: 26px radius, 8px padding, transparent auto-growing textarea at 14px/24px with 8px 12px padding and 40–160px limits, plus a 40px circular primary send button.",
+      "html": "<div class=\"ds-composer\"><textarea class=\"ds-composer-input\" rows=\"1\" placeholder=\"Message your local assistant…\" aria-label=\"Message\"></textarea><button class=\"ds-send-button\" type=\"button\" aria-label=\"Send\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m22 2-7 20-4-9-9-4Z\"/><path d=\"M22 2 11 13\"/></svg></button></div>",
+      "css": ".ds-composer{display:flex;align-items:flex-end;gap:8px;box-sizing:border-box;padding:8px;border:1px solid var(--input,hsl(41.7 9.2% 51.2%));border-radius:26px;background:var(--card,hsl(42.9 100% 98.6%));transition:border-color 150ms cubic-bezier(0.4,0,0.2,1),box-shadow 150ms cubic-bezier(0.4,0,0.2,1)}\n.ds-composer:focus-within{border-color:var(--primary,hsl(138.8 34.3% 27.5%));box-shadow:0 0 0 2px color-mix(in srgb,var(--primary,hsl(138.8 34.3% 27.5%)) 20%,transparent)}\n.ds-composer-input{flex:1;box-sizing:border-box;min-height:40px;max-height:160px;padding:8px 12px;border:0;background:transparent;color:var(--foreground,hsl(120 5.5% 10.8%));font-family:Inter,\"Noto Sans\",\"Noto Sans CJK TC\",\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",sans-serif;font-size:14px;font-weight:400;line-height:24px;resize:none;outline:none;caret-color:var(--primary,hsl(138.8 34.3% 27.5%))}\n.ds-composer-input::placeholder{color:var(--muted-foreground,hsl(114 5.1% 38.8%));opacity:1}\n.ds-composer-input:focus-visible{outline:none}\n.ds-send-button{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:40px;height:40px;padding:0;border:0;border-radius:999px;background:var(--primary,hsl(138.8 34.3% 27.5%));color:var(--primary-foreground,hsl(42.9 100% 98.6%));cursor:pointer;transition:background-color 150ms cubic-bezier(0.4,0,0.2,1),color 150ms cubic-bezier(0.4,0,0.2,1),border-color 150ms cubic-bezier(0.4,0,0.2,1)}\n.ds-send-button:hover{background:color-mix(in srgb,var(--primary,hsl(138.8 34.3% 27.5%)) 90%,transparent)}\n.ds-send-button:focus-visible{outline:2px solid var(--ring,hsl(138.8 34.3% 27.5%));outline-offset:2px}\n.ds-send-button:active{background:color-mix(in srgb,var(--primary,hsl(138.8 34.3% 27.5%)) 80%,transparent)}\n.ds-send-button:disabled{opacity:.4;cursor:not-allowed}"
+    },
+    {
+      "name": "Source Strip",
+      "kind": "custom",
+      "refersTo": "source-strip",
+      "description": "Signature unboxed source caption band, rendered only when sources exist. Titles and scores share a baseline; icons are center-aligned. The 180ms reveal and layout are verified with a synthetic fixture only, not real GGUF/RAG E2E.",
+      "html": "<section class=\"ds-source-strip\" aria-label=\"Document sources\"><ul class=\"ds-source-list\"><li class=\"ds-source-item\"><svg class=\"ds-source-icon\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 4C12 4 5 7 5 14c0 3 2 5 5 5 7 0 10-7 10-15Z\"/><path d=\"M4 21c3-6 7-10 12-13\"/></svg><span class=\"ds-source-title\">notes.md</span><span class=\"ds-source-score\">Relevance 0.87</span></li><li class=\"ds-source-item\"><svg class=\"ds-source-icon\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 4C12 4 5 7 5 14c0 3 2 5 5 5 7 0 10-7 10-15Z\"/><path d=\"M4 21c3-6 7-10 12-13\"/></svg><span class=\"ds-source-title\">handbook.pdf</span><span class=\"ds-source-score\">Relevance 0.42</span></li></ul></section>",
+      "css": ".ds-source-strip{box-sizing:border-box;padding:12px 0;border-top:1px solid var(--border,hsl(42 20.8% 81.2%));border-bottom:1px solid var(--border,hsl(42 20.8% 81.2%));border-radius:0;background:transparent;animation:ds-source-reveal 180ms cubic-bezier(0.16,1,0.3,1)}\n.ds-source-list{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin:0;padding:0;list-style:none}\n.ds-source-item{display:flex;align-items:baseline;gap:6px;min-width:0;max-width:28rem}\n.ds-source-icon{flex-shrink:0;align-self:center;color:var(--source,hsl(112.7 18.2% 55.9%))}\n.ds-source-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:\"Noto Serif\",\"Noto Serif CJK TC\",\"Noto Serif TC\",serif;font-size:14px;font-weight:500;line-height:20px;color:var(--foreground,hsl(120 5.5% 10.8%))}\n.ds-source-score{flex-shrink:0;font-family:Inter,\"Noto Sans\",\"Noto Sans CJK TC\",\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",sans-serif;font-size:12px;font-weight:400;line-height:16px;font-variant-numeric:tabular-nums;color:var(--muted-foreground,hsl(114 5.1% 38.8%))}\n@keyframes ds-source-reveal{from{opacity:0;transform:translateY(4px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:none}}\n@media (prefers-reduced-motion:reduce){.ds-source-strip{animation:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Quiet Herbarium",
+    "overview": "GPT4All Chat is a calm local assistant dressed as a botanical folio fused with a standard chat shell (direction: Quiet Herbarium, challenger 2 of 6, seed 4b6244e81d516899). Document evidence should feel gathered rather than computed: answers arrive as unboxed prose on warm paper, and the only ornament is a leaf mark plus a quiet strip of source captions. The design refuses both the dense developer-console chat and the generic editorial poster.\n\nThe interface is headerless by conviction. No top title, navigation, workspace, or model-status bar sits over the chat. A collapsible 248px sidebar owns brand, history, advanced navigation, theme, and language. Model state lives in the composer’s details disclosure, while Models, Docs, Server, and Settings remain independent ghost controls whose content headings clear the floating reopen button.\n\nThe reader works at a desk in changing daylight. Light theme is Plate Cream paper for daytime reading, dark theme is Winter Husk for evening, and System follows the OS. The interface ships in English and Traditional Chinese with the visible locale label read exactly as 正體中文. Every enabled button shows a pointer cursor and every disabled button shows not-allowed.",
+    "keyCharacteristics": [
+      "Headerless focus chat with a centered max-860px reading column and a bottom composer.",
+      "A 248px sidebar that expands beside content on desktop, collapses to zero width, and becomes a focus-trapped offcanvas drawer below 768px.",
+      "One circular reopen button, currently 36px at widths ≥768px and 40px below 768px, floating at left-3 top-3 without creating a header.",
+      "Unboxed assistant prose (.msg-prose, 0.95rem/1.75, max 75ch) beside 32px leaf avatars; user messages alone get a leaf-green bubble.",
+      "A source caption strip in which document titles and relevance scores share a baseline while leaf icons are center-aligned.",
+      "Light/dark/system themes and en/zh-TW locales, with the visible Traditional Chinese label 正體中文.",
+      "Pointer cursors on enabled buttons, not-allowed on disabled buttons, and a global 2px focus-visible outline in the ring color."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Leaf green is the only saturated action accent; sage appears solely in source evidence, and destructive/warning hues appear solely in status and error affordances. Dark-theme foreground roles must be named token by token rather than assumed to share one accent value.",
+        "section": "colors"
+      },
+      {
+        "name": "The Daylight Desk Rule",
+        "body": "Light theme is Plate Cream paper for daytime reading, dark theme is Winter Husk for evening, and System follows the OS. Never invent a third “dim” theme or hand-pick per-screen backgrounds outside the semantic tokens.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Reserve Rule",
+        "body": "Noto Serif appears only in the welcome title and source document titles. Other UI text uses the Inter/Noto Sans stack, except the explicitly documented Server endpoint mono block.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Top Bar Rule",
+        "body": "Chat never carries a top title, navigation, workspace, or model-status bar. Identity, history, theme, and language live in the sidebar; model state lives in the composer’s details; advanced pages use content headings that clear the floating button. Introducing any top bar is a regression, not a variant.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Folio Rule",
+        "body": "Surfaces never float on shadows; layering is tonal (cream → porcelain → sage tint) plus hairline borders, so the UI reads as a folio page rather than stacked cards.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Paper, Not Pills Rule",
+        "body": "Fully rounded shapes belong only to circular icon controls, avatars, status dots, chips, progress tracks, and the scrollbar thumb. Containers stay at 12–16px, with the two named exceptions, so pages read as paper folios rather than pill soup.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Shared Baseline Rule",
+        "body": "Source document titles and relevance scores share a baseline inside an unboxed border-y strip; leaf icons are center-aligned. If evidence needs a card, a background fill, or mixed text alignment, it is no longer the signature strip.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "keep chat headerless; identity and controls live in the 248px sidebar and model state in the composer’s details.",
+      "collapse the desktop sidebar to zero width and reopen it from the single circular button at left-3 top-3.",
+      "preserve the measured 36px, 38px, and 40px control variants instead of describing every action as 40px.",
+      "keep enabled buttons at pointer cursor and disabled buttons at not-allowed.",
+      "keep source titles and relevance scores on one baseline, with leaf icons center-aligned, and render the strip only when sources exist.",
+      "reserve Noto Serif for the welcome title and source document titles, while preserving the Server endpoint mono exception.",
+      "keep light, dark, and system themes and the en/zh-TW locales, with the visible Traditional Chinese label exactly 正體中文.",
+      "layer surfaces tonally with 1px borders instead of ambient, structural, or hover shadows, and keep the documented focus rings.",
+      "distinguish canonical design tokens from computed browser values when documenting radius, line height, and single-line control heights."
+    ],
+    "donts": [
+      "introduce a top bar or header to host the reopen control, navigation, or model status.",
+      "claim the additional 40px coarse-pointer override is implemented or verified until code and coarse-pointer measurements exist.",
+      "box assistant prose in cards or bubbles; user messages alone keep the leaf-green bubble.",
+      "add ambient, structural, or hover box-shadows, gradients, or extra accent hues beyond leaf, sage, destructive, and warning semantics.",
+      "show the source strip when no sources exist, give it a card background or radius, baseline-align its icons, or present synthetic layout as real RAG E2E evidence.",
+      "set UI labels, buttons, or body text in the serif stack, and don't erase the documented Server mono exception.",
+      "rename the 正體中文 locale label, drop the system theme option, or hard-code per-screen backgrounds instead of the semantic tokens."
+    ]
+  }
+}

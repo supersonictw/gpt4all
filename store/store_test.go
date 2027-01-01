@@ -100,6 +100,13 @@ func TestPersistenceAcrossOpen(t *testing.T) {
 		t.Fatalf("reopen: %v", err)
 	}
 	defer s2.Close()
+	chats, err := s2.ListChats()
+	if err != nil {
+		t.Fatalf("ListChats after reopen: %v", err)
+	}
+	if len(chats) != 1 || chats[0].ID != chat.ID || chats[0].Name != "Persistent" {
+		t.Fatalf("chat did not survive reopen: %+v", chats)
+	}
 	msgs, err := s2.ListMessages(chat.ID)
 	if err != nil {
 		t.Fatalf("ListMessages: %v", err)

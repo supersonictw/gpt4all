@@ -44,3 +44,33 @@ func TestSettingsServiceRoundTrip(t *testing.T) {
 		t.Errorf("expected default port on invalid value, got %d", got)
 	}
 }
+
+func TestSettingsServicePersistenceAcrossOpen(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "data")
+	st, err := store.Open(dir)
+	if err != nil {
+		t.Fatalf("open store: %v", err)
+	}
+
+	want := Settings{
+		ChatModelPath:      "/models/persisted-chat.gguf",
+		EmbeddingModelPath: "/models/persisted-embed.gguf",
+		ServerPort:         9191,
+		MaxTokens:          768,
+	}
+	if err := NewSettingsService(st).SaveSettings(want); err != nil {
+		t.Fatalf("SaveSettings: %v", err)
+	}
+	if err := st.Close(); err != nil {
+		t.Fatalf("close store: %v", err)
+	}
+
+	reopened, err := store.Open(dir)
+	if err != nil {
+		t.Fatalf("reopen store: %v", err)
+	}
+	defer reopened.Close()
+	if got := NewSettingsService(reopened).GetSettings(); got != want {
+		t.Errorf("settings did not survive reopen: got %+v want %+v", got, want)
+	}
+}

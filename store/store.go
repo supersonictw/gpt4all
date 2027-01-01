@@ -1,4 +1,4 @@
-// Package store provides SQLite persistence for chats and messages.
+// Package store provides SQLite persistence for chats, messages, LocalDocs, and settings.
 package store
 
 import (
@@ -54,71 +54,26 @@ func DefaultDir() (string, error) {
 }
 
 // Open opens (creating if necessary) the database at dir/gpt4all-chat.db
-// and applies the schema.
+// and applies the embedded goose migrations.
 func Open(dir string) (*Store, error) {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return nil, err
 	}
-	db, err := sql.Open("sqlite", filepath.Join(dir, "gpt4all-chat.db"))
+	dbPath := filepath.Join(dir, "gpt4all-chat.db")
+	db, err := sql.Open("sqlite", dbPath)
 	if err != nil {
 		return nil, err
 	}
-	// SQLite allows only one writer; a single connection keeps things simple
-	// and avoids "database is locked" errors under concurrent access.
+	// Serialize connections within this pool. This does not prevent cross-process
+	// "database is locked" errors; the goose flock protects migration only.
 	db.SetMaxOpenConns(1)
 
 	s := &Store{db: db}
-	if err := s.migrate(); err != nil {
+	if err := migrate(db, dbPath); err != nil {
 		db.Close()
 		return nil, err
 	}
 	return s, nil
-}
-
-func (s *Store) migrate() error {
-	_, err := s.db.Exec(`
-		CREATE TABLE IF NOT EXISTS chats (
-			id         INTEGER PRIMARY KEY AUTOINCREMENT,
-			name       TEXT NOT NULL,
-			model_path TEXT NOT NULL DEFAULT '',
-			created_at TEXT NOT NULL,
-			updated_at TEXT NOT NULL
-		);
-		CREATE TABLE IF NOT EXISTS messages (
-			id         INTEGER PRIMARY KEY AUTOINCREMENT,
-			chat_id    INTEGER NOT NULL REFERENCES chats(id) ON DELETE CASCADE,
-			role       TEXT NOT NULL,
-			content    TEXT NOT NULL,
-			created_at TEXT NOT NULL
-		);
-		CREATE INDEX IF NOT EXISTS idx_messages_chat_id ON messages(chat_id);
-		CREATE TABLE IF NOT EXISTS collections (
-			id         INTEGER PRIMARY KEY AUTOINCREMENT,
-			name       TEXT NOT NULL,
-			created_at TEXT NOT NULL
-		);
-		CREATE TABLE IF NOT EXISTS documents (
-			id            INTEGER PRIMARY KEY AUTOINCREMENT,
-			collection_id INTEGER NOT NULL REFERENCES collections(id) ON DELETE CASCADE,
-			name          TEXT NOT NULL,
-			source_path   TEXT NOT NULL DEFAULT '',
-			created_at    TEXT NOT NULL
-		);
-		CREATE TABLE IF NOT EXISTS chunks (
-			id          INTEGER PRIMARY KEY AUTOINCREMENT,
-			document_id INTEGER NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
-			chunk_index INTEGER NOT NULL,
-			content     TEXT NOT NULL,
-			embedding   BLOB NOT NULL
-		);
-		CREATE INDEX IF NOT EXISTS idx_chunks_document_id ON chunks(document_id);
-		CREATE INDEX IF NOT EXISTS idx_documents_collection_id ON documents(collection_id);
-		CREATE TABLE IF NOT EXISTS settings (
-			key   TEXT PRIMARY KEY,
-			value TEXT NOT NULL
-		);
-	`)
-	return err
 }
 
 // Close closes the database.

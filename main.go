@@ -18,6 +18,9 @@ import (
 //go:embed all:frontend/dist
 var assets embed.FS
 
+//go:embed build/appicon.png
+var appIcon []byte
+
 func init() {
 	// Register custom events so the binding generator provides strongly typed
 	// JS/TS APIs for them.
@@ -53,6 +56,7 @@ func main() {
 	app := application.New(application.Options{
 		Name:        "gpt4all-chat",
 		Description: "GPT4All desktop chat app rewritten with Wails 3 (Go + Vue3)",
+		Icon:        appIcon,
 		Services: []application.Service{
 			application.NewService(chatSvc),
 			application.NewService(modelSvc),
@@ -82,8 +86,8 @@ func main() {
 
 	app.Window.NewWithOptions(application.WebviewWindowOptions{
 		Title:            "GPT4All Chat",
-		Width:            1000,
-		Height:           618,
+		Width:            1120,
+		Height:           700,
 		BackgroundColour: application.NewRGB(6, 7, 15),
 		URL:              "/",
 		Mac: application.MacWindow{
